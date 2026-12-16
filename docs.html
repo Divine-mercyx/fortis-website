@@ -206,6 +206,7 @@
         <a href="#hook-managers">pre-commit, lefthook, Husky</a>
         <a href="#ci">CI pipelines</a>
         <a href="#history">Secrets in git history</a>
+        <a href="#malicious-code">Malicious code</a>
         <a href="#ignore">Ignoring a finding</a>
         <a href="#proxy">Proxies and no internet</a>
         <a href="#windows">Windows</a>
@@ -230,6 +231,7 @@
         <div><svg><use href="#i-alert"/></svg><b>Leaked secrets</b><p>Paystack, Flutterwave, Monnify and Stripe secret keys, cloud and API keys, tokens, private keys and database passwords. A push containing one is blocked on the laptop.</p></div>
         <div><svg><use href="#i-pulse"/></svg><b>Vulnerable packages</b><p>Known vulnerabilities in your dependencies, from the public <a href="https://osv.dev" target="_blank" rel="noopener">OSV</a> database, with the version and command that fix each one.</p></div>
         <div><svg><use href="#i-git"/></svg><b>Supply chain</b><p>Docker base images with no version, not pinned, or past end of life, and GitHub Actions that aren't pinned or that run untrusted pull-request code.</p></div>
+        <div><svg><use href="#i-eye"/></svg><b>Malicious code</b><p>Hidden loaders, worms and code planted in config files, on every branch. Part of Fortis Enterprise. <a href="#malicious-code">How it works</a>.</p></div>
         <div><svg><use href="#i-target"/></svg><b>Your running app</b><p>An OWASP ZAP scan of the app on your own machine, for missing headers, cookie flags and exposed data.</p></div>
       </div>
       <p>Every finding comes with the file, the line and how to fix it. Secrets are always masked in the output (<code>sk_live_••••d0e4</code>), so reports are safe to paste into CI logs and chat.</p>
@@ -305,6 +307,7 @@
           <tr><td><code>--ci</code></td><td>A full scan for CI. Turned on automatically when the <code>CI</code> variable is set.</td></tr>
           <tr><td><code>--fail-on &lt;severity&gt;</code></td><td>Exit with code 1 at this severity or above: <code>critical</code> (default), <code>high</code>, <code>medium</code>, <code>low</code> or <code>info</code>.</td></tr>
           <tr><td><code>--history</code></td><td>Also search every commit on every branch for secrets. See <a href="#history">Secrets in git history</a>.</td></tr>
+          <tr><td><code>--all-branches</code></td><td>Also run the malicious-code check on the tip of every local and remote branch, not just the one checked out. Fortis Enterprise. See <a href="#malicious-code">Malicious code</a>.</td></tr>
           <tr><td><code>--sarif &lt;file&gt;</code></td><td>Write SARIF, for GitHub code scanning, GitLab and editors.</td></tr>
           <tr><td><code>--junit &lt;file&gt;</code></td><td>Write JUnit XML, for CI systems that show test reports.</td></tr>
           <tr><td><code>--pr-comment</code></td><td>In GitHub Actions or GitLab CI, post one comment on the pull request listing what it adds, and update it in place.</td></tr>
@@ -321,6 +324,7 @@
       <div class="docs-code"><div class="docs-code-head"><span>Examples</span><button class="copy" data-copy="fortis scan --fail-on high"><svg><use href="#i-copy"/></svg>Copy</button></div><pre>fortis scan                      <span class="c"># everything, report only</span>
 fortis scan --fail-on high       <span class="c"># stricter: block on high findings too</span>
 fortis scan --history            <span class="c"># include secrets anywhere in git history</span>
+fortis scan --all-branches       <span class="c"># malicious-code check on every branch (Enterprise)</span>
 fortis scan --ci --sarif fortis.sarif</pre></div>
 
       <h2 id="cmd-init">fortis init</h2>
@@ -463,6 +467,30 @@ jobs:
       <div class="code"><span class="p">$</span><code>fortis scan --history</code><button class="copy" data-copy="fortis scan --history"><svg><use href="#i-copy"/></svg>Copy</button></div>
       <p>This searches every commit on every branch. A key that was committed and later deleted can still be read by anyone who can clone the repository, so treat it as leaked: <strong>rotate it</strong> with the provider. Each secret is reported once, at the commit that introduced it. In CI, the checkout needs full history (<code>fetch-depth: 0</code> in GitHub Actions); <code>fortis ci init --history</code> sets this for you.</p>
 
+      <h2 id="malicious-code">Malicious code (Fortis Enterprise)</h2>
+      <p>Some attacks don't touch your app's logic. A worm such as <strong>PolinRider</strong> pushes a small obfuscated loader into a file the build already runs, like <code>app.config.js</code> or <code>webpack.config.js</code>. The loader downloads more code from a public blockchain and runs it on every build, on every developer laptop and on your CI server, with their secrets in reach. Tests pass and code review rarely sees it, because the code is pushed far to the right of a line, or after a long run of blanks.</p>
+      <p>The malicious-code check is its own rule pack, <code>hidden-code</code>, and it is part of <a href="pricing.html">Fortis Enterprise</a>. On other plans, a scan prints a note that it didn't run, instead of skipping it silently.</p>
+      <div class="docs-table"><table>
+        <thead><tr><th>Rule</th><th>Severity</th><th>What it finds</th></tr></thead>
+        <tbody>
+          <tr><td><code>SUP-OBF-001</code></td><td><span class="sev crit">Critical</span></td><td><strong>Obfuscated loader that downloads code from a blockchain and runs it.</strong> The loader's markers, its string-shuffling function, and calls to public blockchain endpoints next to an <code>eval</code>.</td></tr>
+          <tr><td><code>SUP-OBF-002</code></td><td><span class="sev high">High</span></td><td><strong>Code hidden after a long run of blanks.</strong> Fifty or more spaces or tabs, then more code on the same line.</td></tr>
+          <tr><td><code>SUP-OBF-003</code></td><td><span class="sev high">High</span></td><td><strong>Build config is no longer plain data.</strong> A config such as <code>app.config.js</code>, <code>webpack.config.js</code> or <code>postcss.config.js</code> with a very long line, <code>eval</code>, or a network module.</td></tr>
+          <tr><td><code>SUP-OBF-004</code></td><td><span class="sev high">High</span></td><td><strong>Code hidden in invisible characters</strong> (zero-width and other invisible Unicode) inside source files.</td></tr>
+          <tr><td><code>SUP-OBF-005</code></td><td><span class="sev high">High</span></td><td><strong>File that runs code when a folder is opened or a package is installed,</strong> such as <code>.vscode/tasks.json</code>, <code>binding.gyp</code>, dropper scripts and install scripts in <code>package.json</code>.</td></tr>
+          <tr><td><code>SUP-OBF-006</code></td><td><span class="sev high">High</span></td><td><strong>Font file that is really a script.</strong> A <code>.woff</code>, <code>.ttf</code> or similar file that is plain text.</td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="all-branches">Every branch</h3>
+      <div class="code"><span class="p">$</span><code>fortis scan --all-branches</code><button class="copy" data-copy="fortis scan --all-branches"><svg><use href="#i-copy"/></svg>Copy</button></div>
+      <p>A normal scan reads the branch you have checked out. A loader on a stale branch waits until someone builds it, so <code>--all-branches</code> reads the tip of every local and remote branch straight from git (nothing is checked out) and runs the malicious-code rules on each. A file that is identical on many branches is checked once and reported once, with the branches that carry it. Each finding names the commit.</p>
+      <ul>
+        <li><strong>On every push and pull request:</strong> the CI pipeline from <code>fortis ci init</code> scans whichever branch the push or pull request comes from, and the pre-push hook checks the commits being pushed.</li>
+        <li><strong>In CI:</strong> fetch every branch with <code>fetch-depth: 0</code> (GitLab: <code>GIT_DEPTH: 0</code>). A shallow clone only sees the branches it fetched, and the scan says so.</li>
+        <li><strong>No <code>fortis-ignore</code>:</strong> an attacker writes the line these rules judge, so a comment on it can't switch the check off. Exclude a reviewed file in <code>.fortis.json</code> instead.</li>
+        <li><strong>If it finds one:</strong> don't run the file. Restore it from a commit before the change, find how it got in, and rotate every secret reachable where it was loaded: laptops, CI and build servers.</li>
+      </ul>
+
       <h2 id="ignore">Ignoring a finding</h2>
       <p>When you've reviewed a line and it's safe, add a comment on it, or on the line above, with your reason:</p>
       <div class="docs-code"><div class="docs-code-head"><span>Any language</span><button class="copy" data-copy="// fortis-ignore"><svg><use href="#i-copy"/></svg>Copy</button></div><pre>const testKey = 'sk_test_…'; <span class="c">// fortis-ignore: Paystack test key, safe to commit</span>
@@ -504,6 +532,7 @@ fortis scan --offline --osv-db ./osv</pre></div>
           <tr><td><code>SUP-IMG-003</code></td><td><span class="sev med">Medium</span></td><td><strong>Docker base image past end of life,</strong> such as <code>node:16</code>, <code>python:3.7</code> or <code>debian:buster</code>, so it no longer gets security fixes.</td></tr>
           <tr><td><code>SUP-GHA-001</code></td><td><span class="sev med">Medium</span></td><td><strong>Third-party GitHub Action not pinned to a commit.</strong> Whoever controls that repository can move a tag like <code>@v4</code> and run their code with your workflow's secrets. Actions from GitHub itself aren't flagged.</td></tr>
           <tr><td><code>SUP-GHA-002</code></td><td><span class="sev high">High</span></td><td><strong>A <code>pull_request_target</code> workflow runs the pull request's code,</strong> giving anyone who opens a pull request your repository's secrets and a write token.</td></tr>
+          <tr><td><code>SUP-OBF-001</code> to <code>SUP-OBF-006</code></td><td><span class="sev crit">Critical</span> / <span class="sev high">High</span></td><td><strong>Malicious code (Fortis Enterprise).</strong> A hidden loader, code after long blanks, a build config that is no longer plain data, invisible characters, files that run on open or install, and fonts that are scripts. See <a href="#malicious-code">Malicious code</a>.</td></tr>
         </tbody>
       </table></div>
       <p class="docs-small">Run <code>fortis explain &lt;rule&gt;</code> for the full explanation and fix. Every rule is measured against a labelled benchmark, and a release can't make a rule less accurate.</p>
