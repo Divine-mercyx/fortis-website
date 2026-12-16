@@ -219,6 +219,45 @@
   </div>
 </section>
 
+<!-- ============ MALICIOUS CODE ============ -->
+<section class="section dark" id="malicious-code">
+  <span class="orbit-deco" aria-hidden="true"></span>
+  <div class="container" style="position:relative">
+    <div class="split-head">
+      <div>
+        <span class="eyebrow reveal">Malicious code</span>
+        <h2 class="h2 words">The attack isn't in your app. <span class="it accent-mint">It's hidden in a config file, on a branch nobody opened.</span></h2>
+      </div>
+      <p class="lead reveal" style="--d:120ms">Worms like PolinRider push a small loader into files such as <code>app.config.js</code>. It downloads code from a blockchain and runs it on every build, with your cloud and CI secrets in reach. Tests pass. Reviewers don't see it. Fortis does.</p>
+    </div>
+
+    <div class="showcase">
+      <div class="window dark-win" data-win>
+        <div class="window-bar"><i></i><i></i><i></i><span class="url" style="background:#0A1424;border-color:#1B2740;color:#7E8BA5">paywave-app — zsh</span></div>
+        <div class="term static" style="border:0;border-radius:0;box-shadow:none"><div class="body" style="min-height:0;font-size:13px;padding:20px 22px">
+          <div class="ln"><span class="c-g">$</span> git checkout main &amp;&amp; fortis scan</div>
+          <div class="ln"><span class="c-g">✓ All checks passed</span> <span class="c-m">· only the checked-out branch was read</span></div>
+          <div class="ln">&nbsp;</div>
+          <div class="ln"><span class="c-g">$</span> fortis scan --all-branches</div>
+          <div class="ln"><span class="c-m">fortis ▸ malicious-code check · 29 branches · 41 files</span></div>
+          <div class="ln"><span class="c-r">✖ CRITICAL</span> SUP-OBF-001 app.config.js</div>
+          <div class="ln">  Obfuscated loader that downloads code from a blockchain</div>
+          <div class="ln">  <span class="c-m">on branch feat/profile-photo, fix/gtm-container-id and 27 more</span></div>
+          <div class="ln"><span class="c-a">HIGH</span> SUP-OBF-002 code hidden after 2,000 blanks</div>
+          <div class="ln"><span class="c-a">HIGH</span> SUP-OBF-003 build config is no longer plain data</div>
+          <div class="ln"><span class="c-r">✖ 29 branches carry the same file</span> <span class="c-m">· restore it, then rotate secrets</span></div>
+        </div></div>
+      </div>
+      <div class="stack-col">
+        <div class="note reveal"><h4>Every branch, not just the one you have open</h4><p>A normal scan reads the checked-out branch. <code>fortis scan --all-branches</code> reads the tip of every local and remote branch straight from git, so a stale branch can't hide a loader until someone builds it. The same file on many branches is checked once and reported once, with the branches that carry it.</p></div>
+        <div class="note reveal" style="--d:100ms"><h4>Every push, every pull request</h4><p>In CI the check runs on each push and pull request, on whichever branch it comes from. The pre-push hook checks the commits being pushed, so an infected config is stopped on the laptop.</p></div>
+        <div class="note reveal" style="--d:200ms"><h4>What it looks for</h4><p>The loader's own markers, code placed after a long run of blanks, build configs with a very long line, <code>eval</code> or a network module, invisible Unicode, files that run when a folder is opened or a package is installed, and fonts that are really scripts. An attacker writes the line, so a <code>fortis-ignore</code> comment can't switch these rules off.</p></div>
+      </div>
+    </div>
+    <div class="section-foot reveal"><p class="small">Part of Fortis Enterprise. The terminal output above is an illustrative example. Rules are tested against real infected files and against clean ones.</p><a href="docs.html#malicious-code" class="link-arrow">How the malicious-code check works <svg><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
 <!-- ============ WHY FORTIS ============ -->
 <section class="section" id="why" style="background:var(--bg-soft)">
   <div class="container">
@@ -328,7 +367,7 @@
       <div class="plan reveal" style="--d:240ms">
         <div class="name">Fortis Enterprise</div>
         <div class="price" data-m="₦1m" data-y="₦12m">₦1m<small>/mo</small></div><div class="per" data-m="From ₦12m a year · tailored to you" data-y="Billed yearly · from ₦1m a month">From ₦12m a year · tailored to you</div>
-        <ul><li><svg><use href="#i-check-line"/></svg>Self-hosted checks</li><li><svg><use href="#i-check-line"/></svg>Nigerian data hosting</li><li><svg><use href="#i-check-line"/></svg>SLA and audit support</li><li><svg><use href="#i-check-line"/></svg>Unlimited projects</li></ul>
+        <ul><li><svg><use href="#i-check-line"/></svg>Malicious-code check on every branch</li><li><svg><use href="#i-check-line"/></svg>Self-hosted checks</li><li><svg><use href="#i-check-line"/></svg>Nigerian data hosting</li><li><svg><use href="#i-check-line"/></svg>SLA and audit support</li><li><svg><use href="#i-check-line"/></svg>Unlimited projects</li></ul>
         <a href="#early-access" class="btn-outline">Talk to sales</a>
       </div>
     </div>
