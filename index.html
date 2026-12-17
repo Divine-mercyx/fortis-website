@@ -169,82 +169,47 @@
 <span id="top"></span>
 
 <!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="container">
-    <p class="hero-kicker reveal">Africa's fintech, <span class="it accent">secured</span> between pentests.</p>
-    <h1 class="display words">Security testing on <span class="it accent">every release,</span> not once a year.</h1>
+<section class="hero2">
+  <div class="hero2-bg" aria-hidden="true"><i class="hero2-bars"></i></div>
+  <div class="container hero2-in">
+    <a class="hero2-chip reveal" href="#malicious-code"><span class="dot"></span>New: malicious-code check <svg><use href="#i-arrow"/></svg></a>
+    <h1 class="hero2-title words">Security that <span class="it">moves with</span> every release.</h1>
+    <p class="hero2-lead reveal" style="--d:160ms">Fortis catches fintech-specific security defects on every push and deploy, between your annual pentests, and keeps the evidence your tester, partner banks and auditors need.</p>
+    <div class="hero2-actions reveal" style="--d:260ms">
+      <a href="docs.html#install" class="pill-cta">Start free <span class="go"><svg><use href="#i-arrow"/></svg></span></a>
+      <a href="#how" class="hero2-link">See how it works <svg><use href="#i-arrow"/></svg></a>
+    </div>
   </div>
 
   <div class="container">
-    <div class="hero-stage reveal" style="--d:200ms" id="stage">
-      <div class="earth" id="earth" aria-hidden="true">
-        <img class="earth-fallback" src="assets/img/earth/earth-fallback.webp" alt="" width="700" height="700" fetchpriority="high">
-        <canvas></canvas>
-        <svg class="earth-overlay"></svg>
-      </div>
-
-      <div class="avatar av-hide" style="left:31%;top:9%;background-image:url(assets/img/av-t1.jpg);animation-delay:-1s"></div>
-      <div class="avatar av-hide" style="right:26%;top:47%;background-image:url(assets/img/av-t2.jpg);animation-delay:-3s"></div>
-      <div class="avatar av-hide" style="left:35%;bottom:8%;background-image:url(assets/img/av-t3.jpg);animation-delay:-2s"></div>
-      <div class="avatar" style="right:33%;top:6%;background-image:url(assets/img/av-amaka.jpg);animation-delay:-4s"></div>
-
-      <a class="float-card fc-a" href="#how" data-tab="0" style="left:4%;top:24%;animation-delay:-2s">
+    <div class="hero2-cards" id="stage">
+      <a class="h2card reveal" href="#how" data-tab="0">
         <span class="ic red"><svg><use href="#i-terminal"/></svg></span>
-        <span><span class="k red">Pre-push</span><strong>Push blocked · live Paystack key</strong><span class="d">Caught on the laptop, fix included</span></span>
-        <svg class="go"><use href="#i-arrow"/></svg>
+        <span class="k red">On the laptop</span>
+        <strong>Push blocked: live Paystack key</strong>
+        <span class="d">Caught before it leaves, with the fix included.</span>
       </a>
-      <a class="float-card fc-b" href="#how" data-tab="1" style="right:4%;top:20%;animation-delay:-5s">
+      <a class="h2card reveal" href="#how" data-tab="1" style="--d:100ms">
         <span class="ic"><svg><use href="#i-target"/></svg></span>
-        <span><span class="k">Staging</span><strong>37 routes access-checked</strong><span class="d">With your own test users</span></span>
-        <svg class="go"><use href="#i-arrow"/></svg>
+        <span class="k">On staging</span>
+        <strong>37 routes access-checked</strong>
+        <span class="d">With your own test users, read-only by default.</span>
       </a>
-      <a class="float-card hide-md" href="#how" data-tab="2" style="right:7%;bottom:12%;animation-delay:-1s">
+      <a class="h2card reveal" href="#how" data-tab="2" style="--d:200ms">
         <span class="ic"><svg><use href="#i-file"/></svg></span>
-        <span><span class="k">Evidence</span><strong>Pack ready for your pentester</strong><span class="d">Fixes and re-tests, mapped</span></span>
-        <svg class="go"><use href="#i-arrow"/></svg>
-      </a>
-      <a class="float-card hide-md" href="#why-now" style="left:6%;bottom:14%;animation-delay:-4s">
-        <span class="ic"><svg><use href="#i-bank"/></svg></span>
-        <span><span class="k">Partner bank</span><strong>Verifiable evidence link</strong><span class="d">For vendor due diligence</span></span>
-        <svg class="go"><use href="#i-arrow"/></svg>
+        <span class="k">For reviewers</span>
+        <strong>An evidence pack, ready to share</strong>
+        <span class="d">Findings, fixes and re-tests for your pentester and partner banks.</span>
       </a>
     </div>
-  </div>
 
-  <div class="container">
-    <div class="hero-intro">
-      <p class="lead reveal">Fortis catches fintech-specific security defects on every push and every deploy, between the annual pentests you already run, and turns that work into an evidence pack your tester, partner banks and auditors can start from.</p>
-      <div class="hero-actions reveal" style="--d:120ms">
-        <a href="docs.html#install" class="btn btn-primary">Start free <svg><use href="#i-arrow"/></svg></a>
-        <a href="#how" class="btn btn-ghost">See how it works <svg><use href="#i-arrow"/></svg></a>
-        <a href="#why" class="btn btn-ghost green">Fortis vs pentest firms <svg><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
+    <p class="hero2-trust reveal">Finds live keys for <b>Paystack</b> <i></i> <b>Flutterwave</b> <i></i> <b>Monnify</b> <i></i> <b>OPay</b> <i></i> <b>Squad</b> <i></i> <b>Stripe</b> and more</p>
+
     <div class="stats">
       <div class="stat reveal"><div class="n">Every push</div><div class="l">checked before code leaves the laptop</div></div>
       <div class="stat reveal" style="--d:80ms"><div class="n">1× a year</div><div class="l">typical pentest cadence Fortis fills the gaps between</div></div>
       <div class="stat reveal" style="--d:160ms"><div class="n"><span data-count="200000">0</span></div><div class="l">unfilled cybersecurity roles across Africa · Mastercard</div></div>
       <div class="stat reveal" style="--d:240ms"><div class="n">₦450k</div><div class="l">per month for Fortis Core, after a free plan</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PILLARS ============ -->
-<section class="section" id="product">
-  <div class="container">
-    <div class="pillars reveal">
-      <div class="pillar">
-        <span class="ic"><svg><use href="#i-terminal"/></svg></span>
-        <div><h3>Catch it on the laptop</h3><p>Fintech rules and payment-provider secret detection run before every push, with the exact file, line and fix.</p><a href="#how" data-tab="0" class="link-arrow">Install the CLI <svg><use href="#i-arrow"/></svg></a></div>
-      </div>
-      <div class="pillar">
-        <span class="ic"><svg><use href="#i-target"/></svg></span>
-        <div><h3>Check every deploy</h3><p>Authenticated access-control checks on staging, using your own test users, read-only by default.</p><a href="#how" data-tab="1" class="link-arrow">See staging checks <svg><use href="#i-arrow"/></svg></a></div>
-      </div>
-      <div class="pillar">
-        <span class="ic"><svg><use href="#i-file"/></svg></span>
-        <div><h3>Prove it to reviewers</h3><p>A continuous evidence pack of findings, fixes and re-tests for your pentester, partner banks and auditors.</p><a href="#how" data-tab="2" class="link-arrow">See the evidence pack <svg><use href="#i-arrow"/></svg></a></div>
-      </div>
     </div>
   </div>
 </section>
@@ -639,6 +604,6 @@
 
 
 <script src="assets/js/main.js"></script>
-<script src="assets/js/globe.js" defer></script>
+
 </body>
 </html>
