@@ -62,33 +62,7 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* Dark theme. The site follows the visitor's system setting unless they pick Light or Dark in the footer,
-   which sets data-theme on <html>. Both blocks below carry the same values. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --ink: #F2F5FA; --ink-2: #C3CCDB; --muted: #93A0B8; --line: #22304A; --line-2: #2F3F5E;
-    --bg: #0A1322; --bg-soft: #0E192B; --surface: #111D31; --surface-2: #15233A; --glass: rgba(10, 19, 34, 0.9); --on-ink: #0B1B33;
-    --green: #14996A; --green-tint: #0F2A22;
-    --red: #F0685E; --red-tint: #3A1614; --amber: #E0A84A; --amber-tint: #33270F; --red-ink: #FF9A90; --amber-ink: #F2C46D; --blue-ink: #A9B8F5;
-    --tint-warm: #1A1A22; --tint-blue: #0F1A30; --tint-mint: #0D201D;
-    --warm-line: #3A2E28; --blue-line: #253457; --mint-line: #1C4636; --amber-line: #5A4520;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
-    --shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 18px 48px rgba(0, 0, 0, 0.4);
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #F2F5FA; --ink-2: #C3CCDB; --muted: #93A0B8; --line: #22304A; --line-2: #2F3F5E;
-  --bg: #0A1322; --bg-soft: #0E192B; --surface: #111D31; --surface-2: #15233A; --glass: rgba(10, 19, 34, 0.9); --on-ink: #0B1B33;
-  --green: #14996A; --green-tint: #0F2A22;
-  --red: #F0685E; --red-tint: #3A1614; --amber: #E0A84A; --amber-tint: #33270F; --red-ink: #FF9A90; --amber-ink: #F2C46D; --blue-ink: #A9B8F5;
-  --tint-warm: #1A1A22; --tint-blue: #0F1A30; --tint-mint: #0D201D;
-  --warm-line: #3A2E28; --blue-line: #253457; --mint-line: #1C4636; --amber-line: #5A4520;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
-  --shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 18px 48px rgba(0, 0, 0, 0.4);
-}
-:root[data-theme="light"] { color-scheme: light; }
+:root { color-scheme: light; }
 
 *,
 *::before,
@@ -593,11 +567,6 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; font-weight: 800; letter-spacing:
 .footer li a:hover { color: var(--mint); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 26px 0; font-size: 13px; }
 /* Theme choice: System, Light or Dark. Sits in the footer, which is navy in both themes. */
-.theme-switch { display: inline-flex; align-items: center; gap: 10px; }
-.theme-switch .seg-t { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); }
-.theme-switch button { padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #B7C2D6; }
-.theme-switch button:hover { color: #fff; }
-.theme-switch button[aria-checked="true"] { background: rgba(255, 255, 255, 0.14); color: #fff; }
 .wordmark {
   display: flex;
   justify-content: center;
@@ -1351,11 +1320,8 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; font-weight: 800; letter-spacing:
 /* ---------- Hero ---------- */
 .hero2 { position: relative; text-align: center; padding: 0 0 clamp(40px, 5vw, 64px); background: var(--bg); }
 .hero2-bg { position: absolute; left: 0; right: 0; top: 0; height: min(980px, 118vh); overflow: hidden; z-index: 0;
-  background:
-    radial-gradient(90% 62% at 50% 108%, rgba(125, 242, 178, 0.95) 0%, rgba(34, 176, 118, 0.7) 26%, rgba(14, 122, 85, 0.35) 52%, transparent 76%),
-    radial-gradient(60% 50% at 18% 0%, rgba(14, 122, 85, 0.30), transparent 70%),
-    linear-gradient(180deg, var(--hero-ink) 0%, #07251B 52%, #0C4A36 78%, #EAF6F0 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+  background: linear-gradient(180deg, var(--hero-ink) 0%, #07251B 42%, #0C4A36 66%, #1F8F68 84%, #CDEBDD 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
 }
 /* A fine grid that fades out down the glow. */
 .hero2-bg::before { content: ""; position: absolute; inset: 0;
@@ -1409,10 +1375,4 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; font-weight: 800; letter-spacing:
   .hero2-bars { display: none; }
   .hero2-in { padding-top: 130px; }
   .hero2-bg { height: 860px; }
-}
-@media (prefers-color-scheme: dark) {
-  .h2card { background: rgba(16, 28, 24, 0.82); border-color: rgba(255, 255, 255, 0.08); }
-  .hero2-bg { background:
-    radial-gradient(90% 62% at 50% 108%, rgba(34, 176, 118, 0.6) 0%, rgba(14, 122, 85, 0.3) 40%, transparent 72%),
-    linear-gradient(180deg, var(--hero-ink) 0%, #07251B 70%, var(--bg) 100%); }
 }
