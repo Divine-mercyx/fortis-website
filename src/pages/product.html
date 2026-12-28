@@ -2,7 +2,6 @@
 <section class="page-hero">
   <div class="container">
     <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="index.html"><svg><use href="#i-home"/></svg>Home</a><span class="sep">/</span><span>Product</span></nav>
-    <span class="eyebrow reveal">Product</span>
     <h1 class="words">One loop from <span class="it accent">laptop to auditor.</span></h1>
     <p class="lead reveal" style="--d:150ms">Fortis checks fintech code before it's pushed, checks staging after every deploy, and turns every finding, fix and re-test into evidence your reviewers can use.</p>
     <div class="hero-actions reveal" style="--d:250ms">
@@ -11,7 +10,7 @@
     </div>
     <div class="kpis reveal" style="--d:300ms">
       <div><div class="n">&lt; 10<span class="it">s</span></div><div class="l">target time for a pre-push scan of changed files</div></div>
-      <div><div class="n">0 bytes</div><div class="l">of source code uploaded to Fortis</div></div>
+      <div><div class="n">One masked line</div><div class="l">is all of your code a finding carries. Your files stay with you</div></div>
       <div><div class="n">Staging <span class="it">only</span></div><div class="l">active checks never touch production</div></div>
       <div><div class="n">CBN · NDPA · PCI</div><div class="l">control areas mapped in the evidence pack</div></div>
     </div>
@@ -28,8 +27,7 @@
 <section class="section" id="guard">
   <div class="container feature">
     <div>
-      <span class="eyebrow reveal">01 · Pre-push</span>
-      <h2 class="words">Fortis Guard. <span class="it accent">Your first line, on the laptop.</span></h2>
+      <h2>Fortis Guard. Your first line, on the laptop.</h2>
       <p class="lead reveal">A dev dependency that runs on every push and in CI. It blocks the push when it finds a critical issue, and prints the file, the line and the fix, so the developer never has to leave the terminal.</p>
       <ul class="bullets reveal">
         <li><svg><use href="#i-check-line"/></svg><span><strong>Blocks on criticals, warns on the rest.</strong> You set the threshold per project.</span></li>
@@ -41,7 +39,6 @@
       <div class="reveal" style="margin-top:30px">
         <div class="code"><span class="p">$</span><code>npm i -D fortis-watchdog</code><button class="copy" data-copy="npm i -D fortis-watchdog"><svg><use href="#i-copy"/></svg>Copy</button></div>
         <div class="code"><span class="p">$</span><code>npx fortis init</code><button class="copy" data-copy="npx fortis init"><svg><use href="#i-copy"/></svg>Copy</button></div>
-        <p class="small" style="margin-top:12px">Package name and commands are illustrative while Fortis is in early access.</p>
       </div>
     </div>
     <div class="visual navy reveal" style="--d:150ms">
@@ -69,47 +66,55 @@
 </section>
 
 <!-- RULES -->
-<section class="section" id="rules" style="background:var(--bg-soft)">
+<section class="section soft" id="rules">
   <div class="container">
-    <div class="split-head">
-      <div>
-        <span class="eyebrow reveal">02 · Fintech rule pack</span>
-        <h2 class="h2 words">Rules written for <span class="it accent">money-moving code.</span></h2>
-      </div>
-      <p class="lead reveal" style="--d:120ms">Generic scanners find generic bugs. Fortis knows what a Paystack key looks like, what a transfer route should check, and where BVNs shouldn't be.</p>
+    <div class="head">
+      <h2 class="h2">The mistakes that cost money apps the most</h2>
+      <p class="lead">General scanners look for general bugs. These are the ones that move money or expose customers. Open one to see what goes wrong and what the fix looks like.</p>
     </div>
-    <div class="rules">
-      <article class="rule reveal"><div class="top"><span class="pill p-crit">CRITICAL</span><span class="id">FX-SEC-001</span></div><h3>Live payment-provider keys in code</h3><p>Paystack, Flutterwave and Monnify secret keys, live or test, committed to the repo or config.</p><code>sk_live_••••••••3f9a</code></article>
-      <article class="rule reveal" style="--d:60ms"><div class="top"><span class="pill p-crit">CRITICAL</span><span class="id">FX-OWN-001</span></div><h3>Transfer or wallet read without an ownership check</h3><p>Routes that load a transfer, wallet or account by ID without scoping it to the signed-in user.</p><code>findById(req.params.id)</code></article>
-      <article class="rule reveal" style="--d:120ms"><div class="top"><span class="pill p-crit">CRITICAL</span><span class="id">FX-HOOK-001</span></div><h3>Webhook without a signature check</h3><p>Payment webhooks that credit wallets without verifying the provider's signature header.</p><code>x-paystack-signature</code></article>
-      <article class="rule reveal" style="--d:180ms"><div class="top"><span class="pill p-high">HIGH</span><span class="id">FX-TXN-001</span></div><h3>Balance update outside a transaction</h3><p>Debits and credits that read and write balances in separate steps, open to race conditions.</p><code>balance = balance - amount</code></article>
-      <article class="rule reveal"><div class="top"><span class="pill p-high">HIGH</span><span class="id">FX-PII-002</span></div><h3>BVN or NIN exposed</h3><p>Bank Verification Numbers or National Identification Numbers in logs, errors or API responses.</p><code>logger.info({ bvn })</code></article>
-      <article class="rule reveal" style="--d:60ms"><div class="top"><span class="pill p-high">HIGH</span><span class="id">FX-IDEM-001</span></div><h3>Transfer without an idempotency key</h3><p>Money-out endpoints that can be replayed and pay out twice on a retry.</p><code>POST /v1/transfers</code></article>
-      <article class="rule reveal" style="--d:120ms"><div class="top"><span class="pill p-high">HIGH</span><span class="id">FX-OTP-001</span></div><h3>Weak or leaked OTPs</h3><p>OTPs logged, returned in responses, generated with Math.random, or with no attempt limit.</p><code>Math.random() * 1e6</code></article>
-      <article class="rule reveal" style="--d:180ms"><div class="top"><span class="pill p-mute">VARIES</span><span class="id">DEP-OSV</span></div><h3>Vulnerable dependencies</h3><p>Known vulnerabilities in npm packages, from public advisory data, ranked by whether your code uses them.</p><code>package-lock.json</code></article>
+    <div class="rulebook">
+      <details name="rules" open>
+        <summary>A stranger can open someone else's transfer<span class="pill p-crit">Critical</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="in"><div><p>The app checks that a person is signed in, but not that the record is theirs. Change the number in the address and you're reading another customer's money.</p><p class="id">Rule FX-OWN-001</p></div>
+          <div class="diff"><div class="bd"><span class="l del">- Transfer.findById(req.params.id)</span><span class="l add">+ Transfer.findOne({ _id: req.params.id,</span><span class="l add">+   ownerId: req.user.id })</span></div></div></div>
+      </details>
+      <details name="rules">
+        <summary>Your payment key is sitting in the code<span class="pill p-crit">Critical</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="in"><div><p>Anyone who can read the repository, now or years from now, can act as your company at Paystack, Flutterwave or Monnify. Take it out of the code, then replace the key.</p><p class="id">Rule FX-SEC-001</p></div>
+          <div class="diff"><div class="bd"><span class="l del">- const key = 'sk_live_••••••••3f9a'</span><span class="l add">+ const key = process.env.PAYSTACK_SECRET_KEY</span></div></div></div>
+      </details>
+      <details name="rules">
+        <summary>A fake payment message can credit a wallet<span class="pill p-crit">Critical</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="in"><div><p>Payment companies tell your app when money arrives. If the app doesn't check who really sent the message, a made-up one looks exactly like a real one.</p><p class="id">Rule FX-HOOK-001</p></div>
+          <div class="diff"><div class="bd"><span class="l del">- credit(event.wallet, event.amount)</span><span class="l add">+ if (!validSignature(req)) return res.sendStatus(401)</span><span class="l add">+ credit(event.wallet, event.amount)</span></div></div></div>
+      </details>
+      <details name="rules">
+        <summary>Two withdrawals at once can spend the same money<span class="pill p-high">High</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="in"><div><p>When the app reads a balance and then saves it in separate steps, two requests can both see the full amount. Do both steps together, with the row locked.</p><p class="id">Rule FX-TXN-001</p></div>
+          <div class="diff"><div class="bd"><span class="l del">- wallet.balance = wallet.balance - amount</span><span class="l del">- await wallet.save()</span><span class="l add">+ await db.transaction(async (tx) =&gt; {</span><span class="l add">+   await debitLocked(tx, wallet.id, amount)</span><span class="l add">+ })</span></div></div></div>
+      </details>
+      <details name="rules">
+        <summary>A slow network can pay someone twice<span class="pill p-high">High</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="in"><div><p>The transfer goes through but the reply gets lost, so the app tries again. Without one reference for both tries, the money leaves twice.</p><p class="id">Rule FX-IDEM-001</p></div>
+          <div class="diff"><div class="bd"><span class="l del">- transfer({ to, amount })</span><span class="l add">+ transfer({ to, amount, reference })</span></div></div></div>
+      </details>
+      <details name="rules">
+        <summary>Customers' BVNs end up in the logs<span class="pill p-high">High</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="in"><div><p>Logs are copied, searched and kept by people who should never see a BVN or NIN. Once it's written there, it's very hard to take back.</p><p class="id">Rule FX-PII-002</p></div>
+          <div class="diff"><div class="bd"><span class="l del">- logger.info({ userId, bvn })</span><span class="l add">+ logger.info({ userId })</span></div></div></div>
+      </details>
+      <details name="rules">
+        <summary>One-time codes can be guessed<span class="pill p-high">High</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="in"><div><p>Codes from an ordinary random function are predictable, and codes written to a log or sent back in a reply aren't secret at all.</p><p class="id">Rule FX-OTP-001</p></div>
+          <div class="diff"><div class="bd"><span class="l del">- Math.floor(Math.random() * 1000000)</span><span class="l add">+ crypto.randomInt(100000, 1000000)</span></div></div></div>
+      </details>
+      <details name="rules">
+        <summary>A package you installed has a known hole<span class="pill p-mute">Varies</span><svg><use href="#i-plus"/></svg></summary>
+        <div class="in"><div><p>Most of an app is other people's code. Fortis checks each package against public security notices and gives you the command that upgrades it.</p><p class="id">Rule DEP-OSV</p></div>
+          <div class="diff"><div class="bd"><span class="l del">- vulnerable version in your lockfile</span><span class="l add">+ the fixed version, with the command to run</span></div></div></div>
+      </details>
     </div>
-
-    <div class="feature" style="margin-top:70px">
-      <div>
-        <span class="eyebrow reveal">Fix, not just find</span>
-        <h3 class="h3 words">Every rule ships with <span class="it accent">the fix.</span></h3>
-        <p class="lead reveal" style="margin-top:18px;font-size:16.5px">Findings come with a short explanation, the risk in plain language, and a code change your developer can copy. Re-run the check and the finding closes itself, with the fix recorded as evidence.</p>
-      </div>
-      <div class="diff reveal" style="--d:120ms">
-        <div class="hd"><span>src/routes/payouts.ts</span><span>FX-OWN-001</span></div>
-        <div class="bd">
-          <span class="l cm">  router.get('/payouts/:id', auth, async (req, res) =&gt; {</span>
-          <span class="l del">-   const payout = await Payout.findById(req.params.id);</span>
-          <span class="l add">+   const payout = await Payout.findOne({</span>
-          <span class="l add">+     _id: req.params.id,</span>
-          <span class="l add">+     ownerId: req.user.id,</span>
-          <span class="l add">+   });</span>
-          <span class="l cm">    if (!payout) return res.sendStatus(404);</span>
-          <span class="l cm">    res.json(payout);</span>
-          <span class="l cm">  });</span>
-        </div>
-      </div>
-    </div>
+    <p class="small" style="margin-top:20px">These are eight of the 42 rules in Fortis. The code is shortened to show the idea.</p>
   </div>
 </section>
 
@@ -117,8 +122,7 @@
 <section class="section" id="staging">
   <div class="container feature flip">
     <div>
-      <span class="eyebrow reveal">03 · Staging checks</span>
-      <h2 class="words">Check every deploy <span class="it accent">as a real user would.</span></h2>
+      <h2>Check every deploy as a real user would.</h2>
       <p class="lead reveal">Some flaws only show up when the app is running. Fortis signs in as your test users and tries to reach what they shouldn't, on staging, after every deploy.</p>
       <ol class="steps reveal">
         <li><strong>Verify your staging domain</strong><span>Add a DNS record so Fortis can prove you own the target. No verification, no checks.</span></li>
@@ -145,14 +149,13 @@
 <section class="section" id="evidence" style="background:var(--bg-soft)">
   <div class="container feature">
     <div>
-      <span class="eyebrow reveal">04 · Evidence pack</span>
-      <h2 class="words">Proof that <span class="it accent">builds itself.</span></h2>
+      <h2>Proof that builds itself.</h2>
       <p class="lead reveal">Every finding, fix and re-test is recorded with a timestamp. Fortis turns that trail into a pack your pentester, partner banks and auditors can start from.</p>
       <ul class="bullets reveal">
         <li><svg><use href="#i-check-line"/></svg><span><strong>Mapped to control areas</strong> in the CBN cybersecurity framework, the NDPA 2023 and PCI DSS 4.0.</span></li>
         <li><svg><use href="#i-check-line"/></svg><span><strong>Fix history, not just a snapshot.</strong> When each issue was found, fixed and re-tested.</span></li>
-        <li><svg><use href="#i-check-line"/></svg><span><strong>Verifiable share links</strong> that expire, so a reviewer can confirm the pack is genuine.</span></li>
-        <li><svg><use href="#i-check-line"/></svg><span><strong>PDF and CSV export</strong> for your audit file.</span></li>
+        <li><svg><use href="#i-check-line"/></svg><span><strong>Decisions included.</strong> When your team accepts a risk, the reason and the person are on the record.</span></li>
+        <li><svg><use href="#i-check-line"/></svg><span><strong>Saves as a PDF</strong> for your audit file or your partner bank.</span></li>
       </ul>
       <p class="small reveal" style="margin-top:22px">The evidence pack supports your reviews. It does not replace required third-party tests.</p>
     </div>
@@ -160,14 +163,13 @@
       <div class="doc">
         <div class="doc-head">
           <div><div class="lg"><svg><use href="#i-logo"/></svg>Evidence pack</div><small>PayWave Ltd · Q4 2026 · 3 services</small></div>
-          <span class="status-pill ok">VERIFIED</span>
+          <span class="status-pill ok">Example</span>
         </div>
         <div class="doc-row"><span>CBN cybersecurity framework</span><span class="c">SDLC · VM</span><span class="pill p-ok">14 mapped</span></div>
         <div class="doc-row"><span>NDPA 2023</span><span class="c">Art. 39</span><span class="pill p-ok">6 mapped</span></div>
         <div class="doc-row"><span>PCI DSS 4.0</span><span class="c">Req. 6 · 11</span><span class="pill p-ok">9 mapped</span></div>
         <div class="doc-row"><span>Critical findings fixed</span><span class="c">median 1.4 days</span><span class="pill p-mute">23 / 23</span></div>
         <div class="doc-row" style="border-bottom:0"><span>Re-tests passed</span><span class="c">all services</span><span class="pill p-mute">128</span></div>
-        <div class="doc-foot"><span class="link">verify.fortis.dev/p/7Q2X-PAYW-K9</span><span>Expires 14d</span></div>
       </div>
     </div>
   </div>
@@ -178,8 +180,7 @@
   <div class="container">
     <div class="split-head">
       <div>
-        <span class="eyebrow reveal">05 · Dashboard</span>
-        <h2 class="h2 words">One view of <span class="it accent">every release.</span></h2>
+        <h2 class="h2">One view of every release.</h2>
       </div>
       <p class="lead reveal" style="--d:120ms">Security and compliance leads see every finding across every service, who's fixing it, and whether the release gate passed.</p>
     </div>
@@ -199,8 +200,7 @@
   <div class="container">
     <div class="band-dark reveal">
       <div>
-        <span class="eyebrow">06 · Coming next <span class="pill" style="margin-left:8px">v2</span></span>
-        <h2 class="words">Pentest partners who <span class="it accent-mint">start from your evidence.</span></h2>
+        <h2>Pentest partners who start from your evidence.</h2>
         <p style="margin-top:22px;font-size:16.5px">Regulators still require a human third-party test, and people still find what tools miss. From v2, book a vetted local tester through Fortis. They get your findings, fixes and route map on day one.</p>
       </div>
       <ul class="bullets" style="margin:0">
@@ -217,8 +217,7 @@
   <div class="container">
     <div class="split-head">
       <div>
-        <span class="eyebrow reveal">07 · Integrations</span>
-        <h2 class="h2 words">Fits the tools <span class="it accent">you already use.</span></h2>
+        <h2 class="h2">Fits the tools you already use.</h2>
       </div>
       <p class="lead reveal" style="--d:120ms">Every major backend language, the hook managers your team already runs, and seven CI systems.</p>
     </div>
@@ -238,8 +237,9 @@
       <span class="chip"><span class="dot"></span>Jenkins · CircleCI · Buildkite</span>
       <span class="chip"><span class="dot"></span>OpenAPI · Postman · GraphQL</span>
       <span class="chip"><span class="dot"></span>Paystack · Flutterwave · Monnify rules</span>
-      <span class="chip soon"><span class="dot"></span>VS Code <small>planned</small></span>
-      <span class="chip soon"><span class="dot"></span>Slack <small>planned</small></span>
+      <span class="chip"><span class="dot"></span>Slack and email alerts</span>
+      <span class="chip soon"><span class="dot"></span>VS Code <small>coming soon</small></span>
+      
       <span class="chip soon"><span class="dot"></span>Jira <small>planned</small></span>
     </div>
     <div class="legend reveal"><span><i></i>Early access</span><span><i class="g"></i>Planned</span></div>

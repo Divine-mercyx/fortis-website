@@ -30,6 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/story.css">
 </head>
 <body class="page-pricing">
 
@@ -166,7 +167,6 @@
 <section class="page-hero center">
   <div class="container">
     <nav class="crumbs reveal" aria-label="Breadcrumb" style="justify-content:center"><a href="index.html"><svg><use href="#i-home"/></svg>Home</a><span class="sep">/</span><span>Pricing</span></nav>
-    <span class="eyebrow reveal">Early-access pricing · in naira</span>
     <h1 class="words">Start free. <span class="it accent">Grow into proof.</span></h1>
     <p class="lead reveal" style="--d:150ms">Predictable monthly pricing in naira, paid by local card or transfer, with every release checked all year. Planned pricing for design partners.</p>
   </div>
@@ -212,69 +212,12 @@
   </div>
 </section>
 
-<!-- FEATURE TABLE -->
-<section class="section" id="compare-plans" style="background:var(--bg-soft)">
-  <div class="container">
-    <div class="split-head">
-      <div>
-        <span class="eyebrow reveal">Compare plans</span>
-        <h2 class="h2 words">Every feature, <span class="it accent">side by side.</span></h2>
-      </div>
-      <p class="lead reveal" style="--d:120ms">Everything a team needs to check code, check staging and prove it to reviewers.</p>
-    </div>
-    <div class="ftable-wrap reveal">
-      <table class="ftable">
-        <thead>
-          <tr>
-            <th scope="col"><span class="sr-only">Feature</span></th>
-            <th scope="col"><span class="pn">Free</span><span class="pp">₦0</span></th>
-            <th scope="col"><span class="pn">Core</span><span class="pp">₦450k<small>/mo</small></span></th>
-            <th scope="col" class="hl"><span class="pn">Plus</span><span class="pp">₦750k<small>/mo</small></span></th>
-            <th scope="col"><span class="pn">Enterprise</span><span class="pp"><small>from </small>₦1m<small>/mo</small></span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="grp"><td colspan="5">On the laptop and in CI</td></tr>
-          <tr><td>Secret scanning</td><td><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr><td>Dependency vulnerability scanning</td><td><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr><td>Pre-push hook</td><td><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr><td>Fintech rule pack<span class="tip">Ownership checks, webhooks, balances, BVN/NIN, OTPs</span></td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr><td>Payment-provider secret detection<span class="tip">Paystack, Flutterwave, Monnify</span></td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr><td>Malicious-code check<span class="tip">Hidden loaders and worms such as PolinRider, on every branch</span></td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr><td>Release gates in CI</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr class="grp"><td colspan="5">On staging</td></tr>
-          <tr><td>Authenticated access-control checks</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr><td>Staging targets</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl txt">3</td><td class="txt">Unlimited</td></tr>
-          <tr><td>Self-hosted check runner</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr class="grp"><td colspan="5">Evidence and reporting</td></tr>
-          <tr><td>Findings dashboard</td><td class="txt">Local only</td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr><td>Evidence pack</td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="txt">Basic</td><td class="hl txt">Full</td><td class="txt">Full + custom</td></tr>
-          <tr><td>CBN / NDPA / PCI DSS control mapping</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr><td>Verifiable share links</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr><td>History retention</td><td class="txt">—</td><td class="txt">12 months</td><td class="hl txt">3 years</td><td class="txt">Custom</td></tr>
-          <tr class="grp"><td colspan="5">Team and security</td></tr>
-          <tr><td>Projects</td><td class="txt">1</td><td class="txt">5</td><td class="hl txt">20</td><td class="txt">Unlimited</td></tr>
-          <tr><td>Seats</td><td class="txt">1</td><td class="txt">10</td><td class="hl txt">40</td><td class="txt">Unlimited</td></tr>
-          <tr><td>SSO (SAML / Google Workspace)</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr><td>Data hosting</td><td class="txt">—</td><td class="txt">Africa region</td><td class="hl txt">Africa region</td><td class="txt">Nigeria option</td></tr>
-          <tr><td>Audit log</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-          <tr class="grp"><td colspan="5">Support</td></tr>
-          <tr><td>Support</td><td class="txt">Community</td><td class="txt">Email</td><td class="hl txt">Priority + Slack</td><td class="txt">Named contact · SLA</td></tr>
-          <tr><td>Audit and review support</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl txt">On request</td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small reveal" style="margin-top:14px">Plan limits are planned for general availability and may change during early access.</p>
-  </div>
-</section>
-
 <!-- CALCULATOR -->
 <section class="section" id="calculator">
   <div class="container">
     <div class="split-head">
       <div>
-        <span class="eyebrow reveal">Estimate</span>
-        <h2 class="h2 words">What an annual pentest <span class="it accent">leaves unchecked.</span></h2>
+        <h2 class="h2">What an annual pentest leaves unchecked.</h2>
       </div>
       <p class="lead reveal" style="--d:120ms">Move the sliders to see how many releases ship between your human tests, and what continuous checks cost by comparison.</p>
     </div>
@@ -322,13 +265,66 @@
   </div>
 </section>
 
+<!-- FEATURE TABLE -->
+<section class="section" id="compare-plans" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="split-head">
+      <div>
+        <h2 class="h2">Every feature, side by side.</h2>
+      </div>
+      <p class="lead reveal" style="--d:120ms">Everything a team needs to check code, check staging and prove it to reviewers.</p>
+    </div>
+    <div class="ftable-wrap reveal">
+      <table class="ftable">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Feature</span></th>
+            <th scope="col"><span class="pn">Free</span><span class="pp">₦0</span></th>
+            <th scope="col"><span class="pn">Core</span><span class="pp">₦450k<small>/mo</small></span></th>
+            <th scope="col" class="hl"><span class="pn">Plus</span><span class="pp">₦750k<small>/mo</small></span></th>
+            <th scope="col"><span class="pn">Enterprise</span><span class="pp"><small>from </small>₦1m<small>/mo</small></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td colspan="5">On the laptop and in CI</td></tr>
+          <tr><td>Secret scanning</td><td><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Dependency vulnerability scanning</td><td><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Pre-push hook</td><td><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Fintech rule pack<span class="tip">Ownership checks, webhooks, balances, BVN/NIN, OTPs</span></td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Payment-provider secret detection<span class="tip">Paystack, Flutterwave, Monnify</span></td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Malicious-code check<span class="tip">Hidden loaders and worms such as PolinRider, on every branch</span></td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Release gates in CI</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr class="grp"><td colspan="5">On staging</td></tr>
+          <tr><td>Authenticated access-control checks</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Staging targets</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl txt">3</td><td class="txt">Unlimited</td></tr>
+          <tr><td>Self-hosted check runner</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr class="grp"><td colspan="5">Evidence and reporting</td></tr>
+          <tr><td>Findings dashboard</td><td class="txt">Local only</td><td><svg class="y"><use href="#i-check"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Evidence pack</td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="txt">Basic</td><td class="hl txt">Full</td><td class="txt">Full + custom</td></tr>
+          <tr><td>CBN / NDPA / PCI DSS control mapping</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr><td>History retention</td><td class="txt">—</td><td class="txt">12 months</td><td class="hl txt">3 years</td><td class="txt">Custom</td></tr>
+          <tr class="grp"><td colspan="5">Team and security</td></tr>
+          <tr><td>Projects</td><td class="txt">1</td><td class="txt">5</td><td class="hl txt">20</td><td class="txt">Unlimited</td></tr>
+          <tr><td>Seats</td><td class="txt">1</td><td class="txt">10</td><td class="hl txt">40</td><td class="txt">Unlimited</td></tr>
+          <tr><td>SSO (SAML / Google Workspace)</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr><td>Data hosting</td><td class="txt">—</td><td class="txt">Africa region</td><td class="hl txt">Africa region</td><td class="txt">Nigeria option</td></tr>
+          <tr><td>Audit log</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl"><svg class="y"><use href="#i-check"/></svg></td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+          <tr class="grp"><td colspan="5">Support</td></tr>
+          <tr><td>Support</td><td class="txt">Community</td><td class="txt">Email</td><td class="hl txt">Priority + Slack</td><td class="txt">Named contact · SLA</td></tr>
+          <tr><td>Audit and review support</td><td><svg class="n"><use href="#i-minus"/></svg></td><td><svg class="n"><use href="#i-minus"/></svg></td><td class="hl txt">On request</td><td><svg class="y"><use href="#i-check"/></svg></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small reveal" style="margin-top:14px">Plan limits are planned for general availability and may change during early access.</p>
+  </div>
+</section>
+
 <!-- ADD-ONS -->
 <section class="section" style="background:var(--bg-soft)">
   <div class="container">
     <div class="split-head">
       <div>
-        <span class="eyebrow reveal">Add-ons</span>
-        <h2 class="h2 words">Grow <span class="it accent">at your pace.</span></h2>
+        <h2 class="h2">Grow at your pace.</h2>
       </div>
     </div>
     <div class="addons">
@@ -344,8 +340,7 @@
   <div class="container">
     <div class="split-head" style="margin-bottom:40px">
       <div>
-        <span class="eyebrow reveal">Billing questions</span>
-        <h2 class="h2 words">Paying for Fortis.</h2>
+        <h2 class="h2">Paying for Fortis.</h2>
       </div>
     </div>
     <div class="faq reveal">
@@ -364,8 +359,7 @@
 <section class="cta-band">
   <div class="container cta-inner">
     <div>
-      <span class="eyebrow">Early access</span>
-      <h2 class="h2 words">Ship every day. <span class="it accent-mint">Prove it's safe.</span></h2>
+      <h2 class="h2">Somebody on your team will push code tonight. Let Fortis read it first.</h2>
     </div>
     <div class="cta-actions reveal">
       <p>We're onboarding a small group of fintechs, PSPs, MFBs and lenders in Nigeria as design partners.</p>

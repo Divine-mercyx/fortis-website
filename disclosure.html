@@ -30,6 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/story.css">
 </head>
 <body class="page-disclosure">
 
@@ -166,7 +167,6 @@
 <section class="page-hero dark-hero">
   <div class="container">
     <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="index.html"><svg><use href="#i-home"/></svg>Home</a><span class="sep">/</span><span style="color:#93A0B8">Legal</span><span class="sep">/</span><span style="color:#93A0B8">Responsible disclosure</span></nav>
-    <span class="eyebrow reveal">Security</span>
     <h1 class="words">Found a vulnerability? <span class="it accent-mint">Tell us.</span></h1>
     <p class="lead reveal" style="--d:150ms">We build security tools, so we take reports about Fortis seriously. If you act in good faith under this policy, we won't pursue legal action against you.</p>
     <div class="hero-actions reveal" style="--d:250ms">
@@ -188,7 +188,7 @@
       <p>Please don't include customer data in your report. If you came across any, tell us what kind, and delete it.</p>
 
       <h2 id="scope">Scope</h2>
-      <ul><li>The Fortis web app and API (<code>app.fortis.dev</code>, <code>api.fortis.dev</code>)</li><li>Evidence verification links (<code>verify.fortis.dev</code>)</li><li>The Fortis Guard CLI and its published npm packages</li><li>This website</li></ul>
+      <ul><li>The Fortis web app and API (<code>app.fortis.dev</code>, <code>api.fortis.dev</code>)</li><li>The Fortis Guard CLI and its published npm packages</li><li>This website</li></ul>
 
       <h2 id="out">Out of scope</h2>
       <ul><li>Denial-of-service, load or spam testing</li><li>Social engineering or phishing of Fortis staff or customers</li><li>Physical attacks on our offices or providers</li><li>Customer systems tested through Fortis; report those to the customer</li><li>Findings from automated scanners with no demonstrated impact</li><li>Missing headers or best practices with no clear security impact</li></ul>

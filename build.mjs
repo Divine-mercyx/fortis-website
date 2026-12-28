@@ -49,8 +49,7 @@ const layout = readFileSync(join(root, 'src/layout.html'), 'utf8');
 const CTA = `<section class="cta-band">
   <div class="container cta-inner">
     <div>
-      <span class="eyebrow">Early access</span>
-      <h2 class="h2 words">Ship every day. <span class="it accent-mint">Prove it's safe.</span></h2>
+      <h2 class="h2">Somebody on your team will push code tonight. Let Fortis read it first.</h2>
     </div>
     <div class="cta-actions reveal">
       <p>We're onboarding a small group of fintechs, PSPs, MFBs and lenders in Nigeria as design partners.</p>

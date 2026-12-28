@@ -30,6 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/story.css">
 </head>
 <body class="page-index">
 
@@ -210,253 +211,229 @@
   </div>
 </section>
 
-<!-- ============ PROBLEM (dark) ============ -->
-<section class="section dark" id="problem">
-  <span class="orbit-deco" aria-hidden="true"></span>
-  <div class="container" style="position:relative">
-    <div class="thesis-head">
-      <div>
-        <span class="eyebrow reveal">The problem we solve</span>
-        <h2 class="h2 words">Code ships every day. <span class="it accent-mint">Security gets tested once a year.</span></h2>
-      </div>
-      <div class="thesis-side reveal" style="--d:150ms">
-        <p>Most fintech teams release daily, but security testing is still an annual event: a consultant, a long PDF, and findings that arrive months after the code went live. Every release in between ships without a security check.</p>
-        <p>Fortis doesn't replace your annual pentest. It covers the eleven months in between.</p>
-      </div>
-    </div>
-
-    <div class="timeline" id="timeline">
-      <div class="timeline-line"><span class="fill"></span><span class="dot"></span></div>
-      <div class="timeline-icons">
-        <span class="t-icon"><svg><use href="#i-moon"/></svg></span>
-        <span class="t-icon"><svg><use href="#i-git"/></svg></span>
-        <span class="t-icon"><svg><use href="#i-unlock"/></svg></span>
-        <span class="t-icon"><svg><use href="#i-clock"/></svg></span>
-      </div>
-      <div class="t-cards">
-        <div class="t-card reveal"><span class="num">01</span><h3>A hotfix ships late</h3><p>A developer pushes a quick fix with a live payment key in the code and a route that doesn't check who owns a transfer.</p><span class="time">Friday, 11:40 pm</span></div>
-        <div class="t-card reveal" style="--d:100ms"><span class="num">02</span><h3>Nothing checks it</h3><p>Build passes, tests pass, it deploys. None of those steps look for fintech security defects.</p><span class="time">Deployed 23:42</span></div>
-        <div class="t-card reveal" style="--d:200ms"><span class="num">03</span><h3>The hole is found</h3><p>Weeks later, someone changes an ID in a request and reads other customers' transfers.</p><span class="time">Three weeks later</span></div>
-        <div class="t-card reveal" style="--d:300ms"><span class="num">04</span><h3>The PDF arrives</h3><p>The annual pentest lands months later, as a long report, long after the damage. <span style="color:#7E8BA5">Illustrative scenario.</span></p><span class="time">Eight months later</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HOW IT WORKS (tabs) ============ -->
-<section class="section" id="how" style="background:var(--bg-soft)">
+<!-- ============ STORY 1: THE PROBLEM (night) ============ -->
+<section class="night" id="problem">
   <div class="container">
-    <div class="split-head">
+    <div class="night-open">
       <div>
-        <span class="eyebrow reveal">One connected loop</span>
-        <h2 class="h2 words">How Fortis protects <span class="it accent">every release.</span></h2>
+        <h2 class="night-title">It's Friday, 11:40&nbsp;pm. A customer can't open their receipt.</h2>
+        <p>Tunde, a developer at a payments company, finds the bug and fixes it in ten minutes. The customer is happy. The fix works.</p>
+        <p class="strong">It also lets every customer open every other customer's receipts. Nobody notices for eight months.</p>
       </div>
-      <p class="lead reveal" style="--d:120ms">Checks run where code is written, on the deploys that follow, and in the evidence your reviewers read. Each step makes the next one easier.</p>
+      <figure class="night-photo"><img src="assets/img/dev-night.jpg" alt="A developer working at a laptop late at night" loading="lazy"><figcaption>An illustrative story. The mistake in it is one of the most common in software that moves money.</figcaption></figure>
     </div>
 
-    <div class="model reveal" id="model">
-      <div class="model-tabs" role="tablist" aria-label="How Fortis works">
-        <button class="model-tab active" role="tab" aria-selected="true"><span class="num">01</span><svg><use href="#i-terminal"/></svg><span class="t">On the laptop</span><span class="bar"></span></button>
-        <button class="model-tab" role="tab" aria-selected="false"><span class="num">02</span><svg><use href="#i-target"/></svg><span class="t">On staging</span><span class="bar"></span></button>
-        <button class="model-tab" role="tab" aria-selected="false"><span class="num">03</span><svg><use href="#i-file"/></svg><span class="t">Evidence pack</span><span class="bar"></span></button>
-        <button class="model-tab" role="tab" aria-selected="false"><span class="num">04</span><svg><use href="#i-users"/></svg><span class="t">Annual pentest</span><span class="bar"></span></button>
-      </div>
-
-      <div class="model-body">
-        <div class="model-pane active" role="tabpanel">
-          <div class="top"><svg><use href="#i-terminal"/></svg><span class="k">STEP 01</span></div>
-          <span class="eyebrow">Pre-push</span>
-          <h3>Catch fintech defects before they leave the laptop.</h3>
-          <p>Fortis Guard installs as a dev dependency and runs on every push. It knows Paystack, Flutterwave and Monnify keys, transfers without an ownership check, balance updates outside a transaction, and BVN or NIN in logs.</p>
-          <div class="checks"><span class="check"><i><svg><use href="#i-check"/></svg></i>Payment-provider secrets</span><span class="check"><i><svg><use href="#i-check"/></svg></i>Ownership checks</span><span class="check"><i><svg><use href="#i-check"/></svg></i>BVN / NIN exposure</span></div>
-          <a href="docs.html#install" class="btn btn-primary">Install the CLI <svg><use href="#i-arrow"/></svg></a>
+    <ol class="scenes">
+      <li class="scene">
+        <div class="scene-text">
+          <span class="when">Friday, 11:52 pm</span>
+          <h3>Every check says yes</h3>
+          <p>The code makes sure that someone is signed in. It never makes sure that the receipt is theirs. That missing question is the whole problem, and none of the usual checks ask it.</p>
         </div>
-        <div class="model-pane" role="tabpanel">
-          <div class="top"><svg><use href="#i-target"/></svg><span class="k">STEP 02</span></div>
-          <span class="eyebrow">Staging</span>
-          <h3>Check every deploy with your own test users.</h3>
-          <p>Give Fortis two test users and your API spec. Every staging deploy gets authenticated access-control checks, read-only by default, with sensitive values masked in the evidence.</p>
-          <div class="checks"><span class="check"><i><svg><use href="#i-check"/></svg></i>Access-control checks</span><span class="check"><i><svg><use href="#i-check"/></svg></i>Read-only by default</span><span class="check"><i><svg><use href="#i-check"/></svg></i>Never production</span></div>
-          <a href="#early-access" class="btn btn-primary">Run a pilot <svg><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="model-pane" role="tabpanel">
-          <div class="top"><svg><use href="#i-file"/></svg><span class="k">STEP 03</span></div>
-          <span class="eyebrow">For reviewers</span>
-          <h3>Hand your pentester and partner bank the proof.</h3>
-          <p>Every finding, fix and re-test builds a continuous evidence pack, mapped to CBN, NDPA and PCI DSS control areas, and shareable through a verifiable link.</p>
-          <div class="checks"><span class="check"><i><svg><use href="#i-check"/></svg></i>Fixes and re-tests</span><span class="check"><i><svg><use href="#i-check"/></svg></i>Control-area mapping</span><span class="check"><i><svg><use href="#i-check"/></svg></i>Verifiable share link</span></div>
-          <a href="#early-access" class="btn btn-primary">See a sample pack <svg><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="model-pane" role="tabpanel">
-          <div class="top"><svg><use href="#i-users"/></svg><span class="k">STEP 04</span></div>
-          <span class="eyebrow">Annual pentest</span>
-          <h3>Make your annual pentest faster and sharper.</h3>
-          <p>Regulators still require a human third-party test. Fortis makes it better: your tester starts from verified findings and a route map, not from zero. A marketplace of certified testers is coming next.</p>
-          <div class="checks"><span class="check"><i><svg><use href="#i-check"/></svg></i>Starts from Fortis findings</span><span class="check"><i><svg><use href="#i-check"/></svg></i>Certified testers (soon)</span><span class="check"><i><svg><use href="#i-check"/></svg></i>Complements, never replaces</span></div>
-          <a href="#early-access" class="btn btn-primary">Talk to us <svg><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-
-      <div class="model-side">
-        <svg class="pulse-ic"><use href="#i-pulse"/></svg>
-        <div class="term" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body" id="model-term"></div></div>
-        <div class="loop"><span class="eyebrow">Release loop</span><strong>Write → Push → Deploy → Prove</strong><span>Evidence improves every release.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SHOWCASE ============ -->
-<section class="section" id="showcase">
-  <div class="container">
-    <div class="split-head">
-      <div>
-        <span class="eyebrow reveal">See it work</span>
-        <h2 class="h2 words">Fixes in the terminal. <span class="it accent">Proof in the dashboard.</span></h2>
-      </div>
-      <p class="lead reveal" style="--d:120ms">Developers get the exact fix in seconds. Security and compliance leads see every finding, fix and re-test across all your services.</p>
-    </div>
-    <div class="showcase">
-      <div class="window dark-win" data-win>
-        <div class="window-bar"><i></i><i></i><i></i><span class="url" style="background:#0A1424;border-color:#1B2740;color:#7E8BA5">paywave-api — zsh</span></div>
-        <div class="term" style="border:0;border-radius:0;box-shadow:none"><div class="body" id="show-term" style="min-height:430px;font-size:13px;padding:20px 22px"></div></div>
-      </div>
-      <div class="window" data-win style="transition-delay:.15s">
-        <div class="window-bar"><i></i><i></i><i></i><span class="url">🔒 app.fortis.dev/paywave</span></div>
-        <div class="dash">
-          <div class="dash-side">
-            <div class="lg"><svg><use href="#i-logo"/></svg>Fortis</div>
-            <a class="on">Overview</a><a>Findings</a><a>Staging checks</a><a>Evidence pack</a><a>Settings</a>
+        <div class="scene-art">
+          <div class="codecard" role="img" aria-label="Code that loads a receipt by its number without checking who owns it">
+            <div class="codecard-bar">receipts.js</div>
+<pre><span>router.get('/receipts/:id', <b class="ok">signedIn</b>, async (req, res) =&gt; {</span><span class="hot">  const receipt = await Receipt.findById(req.params.id);</span><span>  res.json(receipt);</span><span>});</span></pre>
+            <p class="codecard-note">Finds any receipt by its number, whoever is asking.</p>
           </div>
+          <ul class="checksrow">
+            <li><svg><use href="#i-check"/></svg>Build passed</li>
+            <li><svg><use href="#i-check"/></svg>Tests passed</li>
+            <li><svg><use href="#i-check"/></svg>Code reviewed</li>
+            <li class="miss"><svg><use href="#i-minus"/></svg>Whose receipt is it?</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="scene">
+        <div class="scene-text">
+          <span class="when">Three weeks later</span>
+          <h3>Someone changes one number</h3>
+          <p>No hacking tools and no stolen password. A customer looks at the address of their own receipt and wonders what comes after 10482.</p>
+          <p class="try">Try it yourself. Open the next receipt.</p>
+        </div>
+        <div class="scene-art">
+          <div class="peek" id="peek">
+            <div class="peek-bar">
+              <span class="peek-url">paywave.example/receipts/<b id="peek-id">10482</b></span>
+              <span class="peek-btns"><button type="button" id="peek-prev" aria-label="Open the previous receipt"><svg><use href="#i-minus"/></svg></button><button type="button" id="peek-next" aria-label="Open the next receipt"><svg><use href="#i-plus"/></svg></button></span>
+            </div>
+            <div class="peek-body">
+              <div class="receipt" aria-live="polite">
+                <p class="receipt-owner" id="peek-owner">Your receipt</p>
+                <p class="receipt-amt" id="peek-amt">₦25,000</p>
+                <dl><div><dt>From</dt><dd id="peek-from">Amaka O. (you)</dd></div><div><dt>To</dt><dd id="peek-to">Kemi A.</dd></div><div><dt>For</dt><dd id="peek-for">House rent, part 2</dd></div></dl>
+              </div>
+              <p class="peek-say" id="peek-say">This one is yours. Now press the plus button.</p>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="scene wide">
+        <div class="scene-text">
+          <span class="when">Eight months later</span>
+          <h3>The yearly security test finds it</h3>
+          <p>The tester did a good job. They just weren't there. This team releases 20 times a month, and the last test looked at one of those releases.</p>
+        </div>
+        <div class="scene-art">
+          <div class="yearmap" id="yearmap" role="img" aria-label="A year of 240 releases. One was tested in January. The mistake went out in April and stayed open for 160 releases until the next test in December."></div>
+          <ul class="yearkey"><li><i class="t"></i>Seen by a security test</li><li><i class="o"></i>Released while the receipts were open</li><li><i></i>Released without a security test</li></ul>
+        </div>
+      </li>
+    </ol>
+
+    <div class="asks">
+      <h3>By then, three people have a question.</h3>
+      <div class="asks-row">
+        <blockquote><p>Why can a stranger see who I send money to?</p><footer>Your customer</footer></blockquote>
+        <blockquote><p>What else have you released without checking?</p><footer>Your partner bank</footer></blockquote>
+        <blockquote><p>How do you test security between your yearly tests?</p><footer>Your regulator</footer></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORY 2: THE SAME NIGHT WITH FORTIS ============ -->
+<section class="section replay" id="how">
+  <div class="container">
+    <div class="head">
+      <h2 class="h2">Now replay that Friday with Fortis on.</h2>
+      <p class="lead">Fortis knows how money apps go wrong, so it asks the question everyone missed: whose receipt is this? It asks on Tunde's laptop, before the code goes anywhere.</p>
+    </div>
+
+    <ol class="replay-grid">
+      <li class="rp rp-a">
+        <div class="rp-text"><span class="when">Friday, 11:52 pm</span><h3>The push is stopped</h3><p>Fortis checks the change on the laptop and names the file, the line and the risk.</p></div>
+        <div class="term static"><div class="body">
+          <div class="ln"><span class="c-g">$</span> git push</div>
+          <div class="ln"><span class="c-r">✖ Push blocked</span></div>
+          <div class="ln">&nbsp;</div>
+          <div class="ln"><span class="c-r">CRITICAL</span> <span class="c-w">FX-OWN-001</span></div>
+          <div class="ln">Money record read without an ownership check</div>
+          <div class="ln"><span class="c-m">receipts.js:2</span></div>
+        </div></div>
+      </li>
+      <li class="rp rp-b">
+        <div class="rp-text"><span class="when">Friday, 11:57 pm</span><h3>The fix is right there</h3><p>Not a ticket for next month. The change to make, in the same window.</p></div>
+        <div class="diff"><div class="bd">
+          <span class="l del">- Receipt.findById(req.params.id)</span>
+          <span class="l add">+ Receipt.findOne({</span>
+          <span class="l add">+   _id: req.params.id,</span>
+          <span class="l add">+   ownerId: req.user.id,</span>
+          <span class="l add">+ })</span>
+        </div></div>
+      </li>
+      <li class="rp rp-c">
+        <div class="rp-text"><span class="when">Saturday, 12:06 am</span><h3>Staging proves it</h3><p>Fortis signs in as one test customer and asks for another's receipt.</p></div>
+        <div class="ask-pair"><div><span>Customer A asks for</span><strong>Customer B's receipt</strong></div><div class="no"><span>The app answers</span><strong>403, not yours</strong></div></div>
+      </li>
+      <li class="rp rp-d">
+        <div class="rp-text"><span class="when">Monday, 9 am</span><h3>It's already on the record</h3><p>Found, fixed and checked again, with times. Ready for your tester, your partner bank or an auditor.</p></div>
+        <dl class="record"><div><dt>Found</dt><dd>Fri 11:52 pm</dd></div><div><dt>Fixed</dt><dd>Fri 11:57 pm</dd></div><div><dt>Checked on staging</dt><dd>Sat 12:06 am</dd></div><div><dt>Customers exposed</dt><dd class="zero">None</dd></div></dl>
+      </li>
+    </ol>
+
+    <div class="promise">
+      <p><span class="then">Eight months</span><span class="now">14 minutes</span></p>
+      <div><h3>That's what Fortis is for.</h3><p>Found, fixed and checked in 14 minutes, before a single customer could be affected. Fortis looks for what puts customers' money and data at risk, then keeps the proof. Your yearly test still happens. It just stops being the only one.</p><a href="docs.html#install" class="btn btn-primary">Start free <svg><use href="#i-arrow"/></svg></a><p class="small">The free plan blocks leaked keys. The money rules in this story start with Core, and staging checks with Plus.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUE BY PERSON ============ -->
+<section class="section soft" id="value">
+  <div class="container">
+    <div class="head">
+      <h2 class="h2">One check. Four people stop worrying.</h2>
+      <p class="lead">Everyone in the building gets asked about security in a different way. Fortis answers each of them from the same work.</p>
+    </div>
+    <div class="who-rows">
+      <a href="solutions.html#developers"><span class="who-name">Developers</span><q>Is this safe to push?</q><span class="who-get">An answer before the code leaves the laptop, with the exact line and the fix.</span><svg><use href="#i-arrow"/></svg></a>
+      <a href="solutions.html#security"><span class="who-name">Security leads</span><q>What went out this week, and what's still open?</q><span class="who-get">Findings from every project in one place, and release gates that stop the serious ones.</span><svg><use href="#i-arrow"/></svg></a>
+      <a href="solutions.html#compliance"><span class="who-name">Compliance</span><q>Can you prove it?</q><span class="who-get">A dated record of what was found, fixed and decided, mapped to CBN, NDPA and PCI DSS areas.</span><svg><use href="#i-arrow"/></svg></a>
+      <a href="solutions.html#banks"><span class="who-name">Partner banks</span><q>Can we trust who we connect to?</q><span class="who-get">A year of evidence from the fintech, not a questionnaire filled in from memory.</span><svg><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <figure class="dashfig">
+      <div class="window in">
+        <div class="window-bar"><i></i><i></i><i></i><span class="url">Fortis, PayWave workspace</span></div>
+        <div class="dash">
+          <div class="dash-side"><div class="lg"><svg><use href="#i-logo"/></svg>Fortis</div><span class="on">Overview</span><span>Findings</span><span>Projects</span><span>Evidence</span><span>Settings</span></div>
           <div class="dash-main">
             <div class="dash-row">
-              <div class="tile"><div class="lbl">Pushes checked</div><div class="v" data-count="2141">0</div></div>
-              <div class="tile"><div class="lbl">Open critical</div><div class="v red" id="dash-crit">2</div></div>
-              <div class="tile"><div class="lbl">Fixed before prod</div><div class="v green" data-count="128">0</div></div>
+              <div class="tile"><div class="lbl">Open critical</div><div class="v green">0</div></div>
+              <div class="tile"><div class="lbl">Found this month</div><div class="v">14</div></div>
+              <div class="tile"><div class="lbl">Fixed this month</div><div class="v green">12</div></div>
             </div>
-            <div class="findings" id="findings">
-              <div class="f-row"><span class="pill p-crit">CRITICAL</span><span>Live Paystack secret in code<span class="mono">src/config.ts:4</span></span><span class="f-status" data-fix style="color:var(--red)">Open</span></div>
-              <div class="f-row"><span class="pill p-crit">CRITICAL</span><span>Transfer read without ownership check<span class="mono">GET /v1/transfers/:id</span></span><span class="f-status" data-fix style="color:var(--red)">Open</span></div>
-              <div class="f-row"><span class="pill p-high">HIGH</span><span>BVN returned in profile response<span class="mono">GET /v1/profile</span></span><span class="f-status" style="color:var(--amber)">In progress</span></div>
-              <div class="f-row"><span class="pill p-high">HIGH</span><span>Balance update outside a transaction<span class="mono">src/wallet/debit.ts:88</span></span><span class="f-status" style="color:var(--amber)">In progress</span></div>
-              <div class="f-row"><span class="pill p-mute">MEDIUM</span><span>Wallet route scoped to owner<span class="mono">GET /v1/wallets/:id</span></span><span class="f-status" style="color:var(--green)">Verified</span></div>
+            <div class="findings">
+              <div class="f-row"><span class="pill p-crit">Critical</span><span>Receipt opened without an ownership check<span class="mono">receipts.js:2</span></span><span class="f-status ok">Fixed</span></div>
+              <div class="f-row"><span class="pill p-crit">Critical</span><span>Live Paystack key in code<span class="mono">src/config.ts:4</span></span><span class="f-status ok">Fixed</span></div>
+              <div class="f-row"><span class="pill p-high">High</span><span>BVN written to the logs<span class="mono">src/kyc/verify.ts:31</span></span><span class="f-status warn">Open</span></div>
+              <div class="f-row"><span class="pill p-high">High</span><span>Balance updated outside a transaction<span class="mono">src/wallet/debit.ts:88</span></span><span class="f-status warn">Open</span></div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+      <figcaption>The dashboard, drawn with example data.</figcaption>
+    </figure>
   </div>
 </section>
 
 <!-- ============ MALICIOUS CODE ============ -->
 <section class="section dark" id="malicious-code">
-  <span class="orbit-deco" aria-hidden="true"></span>
-  <div class="container" style="position:relative">
-    <div class="split-head">
-      <div>
-        <span class="eyebrow reveal">Malicious code</span>
-        <h2 class="h2 words">The attack isn't in your app. <span class="it accent-mint">It's hidden in a config file, on a branch nobody opened.</span></h2>
-      </div>
-      <p class="lead reveal" style="--d:120ms">Worms like PolinRider push a small loader into files such as <code>app.config.js</code>. It downloads code from a blockchain and runs it on every build, with your cloud and CI secrets in reach. Tests pass. Reviewers don't see it. Fortis does.</p>
+  <div class="container hidden-code">
+    <div>
+      <h2 class="h2">Some code is put there on purpose.</h2>
+      <p class="lead">Attackers hide a few lines in a settings file, far off the right edge of the screen, on a branch nobody has opened in weeks. The next person who builds that branch runs their code, with your passwords and cloud keys in reach.</p>
+      <dl class="facts">
+        <div><dt>Every branch</dt><dd>Fortis reads them all without opening them, so old branches get checked too.</dd></div>
+        <div><dt>Every push</dt><dd>An infected file is stopped on the laptop or on the pull request.</dd></div>
+        <div><dt>Can't be silenced</dt><dd>A comment in the code can't switch these rules off, because the attacker writes the comments.</dd></div>
+      </dl>
+      <a href="docs.html#malicious-code" class="link-arrow">How the malicious-code check works <svg><use href="#i-arrow"/></svg></a>
+      <p class="small">Part of Fortis Enterprise. The branches shown are an example.</p>
     </div>
-
-    <div class="showcase">
-      <div class="window dark-win" data-win>
-        <div class="window-bar"><i></i><i></i><i></i><span class="url" style="background:#0A1424;border-color:#1B2740;color:#7E8BA5">paywave-app — zsh</span></div>
-        <div class="term static" style="border:0;border-radius:0;box-shadow:none"><div class="body" style="min-height:0;font-size:13px;padding:20px 22px">
-          <div class="ln"><span class="c-g">$</span> git checkout main &amp;&amp; fortis scan</div>
-          <div class="ln"><span class="c-g">✓ All checks passed</span> <span class="c-m">· only the checked-out branch was read</span></div>
-          <div class="ln">&nbsp;</div>
-          <div class="ln"><span class="c-g">$</span> fortis scan --all-branches</div>
-          <div class="ln"><span class="c-m">fortis ▸ malicious-code check · 29 branches · 41 files</span></div>
-          <div class="ln"><span class="c-r">✖ CRITICAL</span> SUP-OBF-001 app.config.js</div>
-          <div class="ln">  Obfuscated loader that downloads code from a blockchain</div>
-          <div class="ln">  <span class="c-m">on branch feat/profile-photo, fix/gtm-container-id and 27 more</span></div>
-          <div class="ln"><span class="c-a">HIGH</span> SUP-OBF-002 code hidden after 2,000 blanks</div>
-          <div class="ln"><span class="c-a">HIGH</span> SUP-OBF-003 build config is no longer plain data</div>
-          <div class="ln"><span class="c-r">✖ 29 branches carry the same file</span> <span class="c-m">· restore it, then rotate secrets</span></div>
-        </div></div>
-      </div>
-      <div class="stack-col">
-        <div class="note reveal"><h4>Every branch, not just the one you have open</h4><p>A normal scan reads the checked-out branch. <code>fortis scan --all-branches</code> reads the tip of every local and remote branch straight from git, so a stale branch can't hide a loader until someone builds it. The same file on many branches is checked once and reported once, with the branches that carry it.</p></div>
-        <div class="note reveal" style="--d:100ms"><h4>Every push, every pull request</h4><p>In CI the check runs on each push and pull request, on whichever branch it comes from. The pre-push hook checks the commits being pushed, so an infected config is stopped on the laptop.</p></div>
-        <div class="note reveal" style="--d:200ms"><h4>What it looks for</h4><p>The loader's own markers, code placed after a long run of blanks, build configs with a very long line, <code>eval</code> or a network module, invisible Unicode, files that run when a folder is opened or a package is installed, and fonts that are really scripts. An attacker writes the line, so a <code>fortis-ignore</code> comment can't switch these rules off.</p></div>
-      </div>
+    <div class="branches" role="img" aria-label="Example: seven branches, three of them carrying the same hidden code">
+      <div class="branches-cmd"><span class="c-g">$</span> fortis scan --all-branches</div>
+      <ul>
+        <li class="open"><span>main</span><em>Clean, and the only one you have open</em></li>
+        <li><span>feat/savings-goals</span><em>Clean</em></li>
+        <li class="bad"><span>feat/onboarding-copy</span><em>Hidden code in app.config.js</em></li>
+        <li><span>fix/statement-dates</span><em>Clean</em></li>
+        <li class="bad"><span>fix/webhook-retry</span><em>Hidden code in app.config.js</em></li>
+        <li class="bad"><span>chore/update-icons</span><em>Hidden code in app.config.js</em></li>
+        <li><span>feat/card-freeze</span><em>Clean</em></li>
+      </ul>
     </div>
-    <div class="section-foot reveal"><p class="small">Part of Fortis Enterprise. The terminal output above is an illustrative example. Rules are tested against real infected files and against clean ones.</p><a href="docs.html#malicious-code" class="link-arrow">How the malicious-code check works <svg><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
 <!-- ============ WHY FORTIS ============ -->
-<section class="section" id="why" style="background:var(--bg-soft)">
+<section class="section" id="why">
   <div class="container">
-    <div class="split-head">
-      <div>
-        <span class="eyebrow reveal">Why Fortis</span>
-        <h2 class="h2 words">Pentesters check once a year. <span class="it accent">Fortis checks every release.</span></h2>
-      </div>
-      <p class="lead reveal" style="--d:120ms">And hands your pentester the evidence. Here's how that compares with a typical VAPT engagement.</p>
+    <div class="head">
+      <h2 class="h2">Keep the yearly test. Cover the rest of the year.</h2>
+      <p class="lead">A penetration test is people trying to break in, and regulators still ask for one. Fortis is the check that runs on all the days they aren't there.</p>
     </div>
-    <div class="compare reveal">
-      <div class="compare-row compare-head"><div class="k"></div><div class="them">Typical VAPT firm</div><div class="us">Fortis</div></div>
-      <div class="compare-row"><div class="k">When</div><div class="them">Once or twice a year</div><div class="us">On every push and every deploy</div></div>
-      <div class="compare-row"><div class="k">Where</div><div class="them">From outside, on the live app</div><div class="us">Inside the developer's workflow, before code ships</div></div>
-      <div class="compare-row"><div class="k">Output</div><div class="them">A long PDF, often scanner output, weeks later</div><div class="us">The exact file, line and fix, in minutes</div></div>
-      <div class="compare-row"><div class="k">Fintech knowledge</div><div class="them">Generic checklists</div><div class="us">Payment-provider keys, transfer ownership, wallet balances, BVN/NIN exposure</div></div>
-      <div class="compare-row"><div class="k">Proof of fixes</div><div class="them">A re-test usually costs extra</div><div class="us">One-click re-check with a full fix history</div></div>
-      <div class="compare-row"><div class="k">Cost</div><div class="them">About ₦1.5m–₦12m per engagement</div><div class="us">From ₦450,000 a month, predictable</div></div>
-      <div class="compare-row"><div class="k">Evidence</div><div class="them">A snapshot of one week</div><div class="us">A continuous trail, all year</div></div>
+    <div class="compare">
+      <div class="compare-row compare-head"><div class="k"></div><div class="them">Yearly test</div><div class="us">Fortis</div></div>
+      <div class="compare-row"><div class="k">When it looks</div><div class="them">Once or twice a year</div><div class="us">Every push and every deploy</div></div>
+      <div class="compare-row"><div class="k">What you get</div><div class="them">A long report, weeks later</div><div class="us">The file, the line and the fix, in minutes</div></div>
+      <div class="compare-row"><div class="k">What it knows</div><div class="them">Depends on the tester</div><div class="us">Payment keys, transfers, wallets, BVN and NIN</div></div>
+      <div class="compare-row"><div class="k">What it's best at</div><div class="them">Clever, chained attacks only a person would think of</div><div class="us">The common mistakes, looked for every single time</div></div>
+      <div class="compare-row"><div class="k">What it costs</div><div class="them">About ₦1.5m to ₦12m each time</div><div class="us">Free to start, then from ₦450,000 a month</div></div>
     </div>
-    <div class="callout-row">
-      <div class="note reveal"><h4>What Fortis doesn't do</h4><p>It doesn't replace human testers. People still find complex business-logic flaws and chained attacks, and regulators still require an annual third-party test.</p></div>
-      <div class="note reveal" style="--d:100ms"><h4>Why that's the point</h4><p>Your annual pentest gets cheaper and better because the tester starts from Fortis evidence, and nothing slips through in the eleven months between tests.</p></div>
-    </div>
-    <div class="section-foot reveal"><p class="small">Pentest price ranges are indicative, from vendor-published Nigerian ranges.</p><a href="compare.html" class="link-arrow">Full comparison: regular tests, VAPT, pentest and Fortis <svg><use href="#i-arrow"/></svg></a></div>
-  </div>
-</section>
+    <div class="section-foot"><p class="small">Test prices are indicative, from ranges published by Nigerian vendors.</p><a href="compare.html" class="link-arrow">See the full comparison <svg><use href="#i-arrow"/></svg></a></div>
 
-<!-- ============ WHY NOW (evidence cards) ============ -->
-<section class="section" id="why-now">
-  <div class="container">
-    <div class="split-head">
-      <div>
-        <span class="eyebrow reveal">Why now</span>
-        <h2 class="h2 words">Grounded in rules and facts <span class="it accent">you can check.</span></h2>
-      </div>
-      <p class="lead reveal" style="--d:120ms">Supervisory scrutiny is rising, partner banks are looking past their own perimeter, and skilled people are scarce. Each point links to a public source.</p>
+    <div class="sources" id="why-now">
+      <h3 class="h3">Why this matters now</h3>
+      <ul>
+        <li><p>The CBN's 2024 cybersecurity framework asks banks and payment service banks for security testing while software is being built, as well as a yearly outside test.</p><a class="source" href="trust.html#compliance">Central Bank of Nigeria, 2024 <svg><use href="#i-ext"/></svg></a></li>
+        <li><p>A CBN payments director told institutions in September 2026 to look past their own walls, at the fintechs and vendors they connect to.</p><a class="source" href="https://guardian.ng/news/cbn-warns-cyber-breach-in-one-institution-could-destabilise-financial-system/" target="_blank" rel="noopener">CIBN conference · Guardian Nigeria <svg><use href="#i-ext"/></svg></a></li>
+        <li><p>About 200,000 cybersecurity jobs are unfilled across Africa. There aren't enough people to check every release by hand.</p><a class="source" href="https://www.mastercard.com/mea/en/business/cybersecurity-fraud-prevention/africa-cybersecurity-whitepaper.html" target="_blank" rel="noopener">Mastercard Africa whitepaper <svg><use href="#i-ext"/></svg></a></li>
+      </ul>
     </div>
-    <div class="evidence">
-      <article class="ev reveal">
-        <span class="ic"><svg><use href="#i-sign"/></svg></span>
-        <span class="eyebrow">The rules already ask for it</span>
-        <h3>Security testing through the software lifecycle, plus an annual pentest.</h3>
-        <p>The CBN's 2024 Risk-Based Cybersecurity Framework for banks and payment service banks asks for SDLC testing and automated scanning where possible, alongside a yearly third-party test.</p>
-        <a class="source" href="trust.html#compliance">Central Bank of Nigeria · 2024 <svg><use href="#i-ext"/></svg></a>
-      </article>
-      <article class="ev reveal" style="--d:100ms">
-        <span class="ic"><svg><use href="#i-bank"/></svg></span>
-        <span class="eyebrow">Partner banks are watching</span>
-        <h3>"A breach at one institution or vendor can spread."</h3>
-        <p>A CBN payments director urged institutions in September 2026 to look past their own perimeter, to the fintechs and vendors they connect to.</p>
-        <a class="source" href="https://guardian.ng/news/cbn-warns-cyber-breach-in-one-institution-could-destabilise-financial-system/" target="_blank" rel="noopener">CIBN conference · Guardian Nigeria <svg><use href="#i-ext"/></svg></a>
-      </article>
-      <article class="ev reveal" style="--d:200ms">
-        <span class="ic"><svg><use href="#i-trend"/></svg></span>
-        <span class="eyebrow">Experts are scarce</span>
-        <h3>About 200,000 cybersecurity roles are unfilled across Africa.</h3>
-        <p>A 23% workforce gap. There aren't enough people to check every release by hand, so automation has to cover the gaps between human tests.</p>
-        <a class="source" href="https://www.mastercard.com/mea/en/business/cybersecurity-fraud-prevention/africa-cybersecurity-whitepaper.html" target="_blank" rel="noopener">Mastercard Africa whitepaper <svg><use href="#i-ext"/></svg></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PHOTO BAND ============ -->
-<section class="band" aria-label="Ship every day">
-  <div class="bg" id="band-bg"></div>
-  <div class="container">
-    <h2 class="words">Ship every day.<br>Stay secure.<br><span class="it accent-mint">Stay ready for review.</span></h2>
-    <p class="reveal" style="--d:300ms">Fortis fits the way fintech teams already work, so security stops being an annual event and becomes part of every release.</p>
   </div>
 </section>
 
@@ -465,8 +442,7 @@
   <div class="container">
     <div class="split-head" style="margin-bottom:40px">
       <div>
-        <span class="eyebrow reveal">Early-access pricing · in naira</span>
-        <h2 class="h2 words">Start free. <span class="it accent">Grow into proof.</span></h2>
+        <h2 class="h2">Start free. Grow into proof.</h2>
       </div>
       <p class="lead reveal" style="--d:120ms">Predictable monthly pricing in naira, with every release checked all year. Planned pricing for design partners.</p>
     </div>
@@ -505,25 +481,17 @@
   </div>
 </section>
 
-<!-- ============ TRUST ============ -->
-<section class="section" id="trust" style="background:var(--bg-soft)">
+<!-- ============ TRUST AND QUESTIONS ============ -->
+<section class="section soft" id="trust">
   <div class="container">
-    <div class="split-head">
-      <div>
-        <span class="eyebrow reveal">Built for trust</span>
-        <h2 class="h2 words">A security tool <span class="it accent">has to be safe first.</span></h2>
-      </div>
-      <p class="lead reveal" style="--d:120ms">Vulnerability data is among the most sensitive information you hold. These rules are non-negotiable.</p>
-    </div>
-    <div class="trust reveal">
-      <div class="trust-item"><svg><use href="#i-lock"/></svg><h4>Your code stays with you</h4><p>Analysis runs on your laptop or in your CI. Only finding details are sent, with sensitive values masked.</p></div>
-      <div class="trust-item"><svg><use href="#i-eye"/></svg><h4>Production is never attacked</h4><p>Active checks run only on verified staging targets. Production is observed, never tested.</p></div>
-      <div class="trust-item"><svg><use href="#i-key"/></svg><h4>Only targets you verify</h4><p>Prove ownership with a DNS record before any check, under a signed testing authorisation.</p></div>
-      <div class="trust-item"><svg><use href="#i-sign"/></svg><h4>Signed releases</h4><p>Signed packages with provenance, two-person release review and minimal dependencies.</p></div>
-      <div class="trust-item"><svg><use href="#i-pin"/></svg><h4>Nigerian hosting option</h4><p>Data hosted in Africa by default, with Nigerian hosting available for banks and larger MFBs.</p></div>
-      <div class="trust-item"><svg><use href="#i-file"/></svg><h4>NDPA-compliant processing</h4><p>A data processing agreement for every customer under the Nigeria Data Protection Act 2023.</p></div>
-    </div>
-    <div class="section-foot reveal" style="margin-top:26px"><span></span><a href="trust.html" class="link-arrow">Visit the trust centre <svg><use href="#i-arrow"/></svg></a></div>
+    <div class="head"><h2 class="h2">What we do with your code: as little as possible.</h2><p class="lead">A security tool sees sensitive things, so we built Fortis to need very little.</p></div>
+    <dl class="facts four">
+      <div><dt>Your files stay with you</dt><dd>The scan runs on your laptop or in your own pipeline. We never receive your source files.</dd></div>
+      <div><dt>We get one masked line</dt><dd>A finding carries the rule, the file, the line number and one line of code with secrets hidden.</dd></div>
+      <div><dt>We test only what you prove you own</dt><dd>A DNS record and your written permission come first. Nothing runs without them.</dd></div>
+      <div><dt>We never attack production</dt><dd>Active tests are for staging, with test customers that you create.</dd></div>
+    </dl>
+    <a href="trust.html" class="link-arrow">Visit the trust centre <svg><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
@@ -532,13 +500,12 @@
   <div class="container">
     <div class="split-head" style="margin-bottom:40px">
       <div>
-        <span class="eyebrow reveal">Questions</span>
-        <h2 class="h2 words">Straight answers.</h2>
+        <h2 class="h2">Straight answers.</h2>
       </div>
     </div>
     <div class="faq reveal">
       <div class="faq-item"><button class="faq-q" aria-expanded="false">Does Fortis replace our annual pentest?<span class="pm"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><p>No. Regulators still require a human third-party test, and people still find flaws tools miss. Fortis covers the releases in between, and gives your tester verified findings to start from.</p></div></div>
-      <div class="faq-item"><button class="faq-q" aria-expanded="false">Does Fortis upload our source code?<span class="pm"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><p>No. Analysis runs on the developer's laptop or in your CI. Only finding details (rule, file, line) are sent to Fortis, with sensitive values masked.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Does Fortis upload our source code?<span class="pm"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><p>No. Analysis runs on the developer's laptop or in your CI. A finding carries the rule, the file, the line number and one line of code with secrets hidden. We never receive your files.</p></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">Can Fortis attack production?<span class="pm"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><p>No. Active checks only run against staging targets you've verified, using your own test users, and are read-only by default. Production is never actively tested.</p></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">Will regulators accept the evidence pack?<span class="pm"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><p>The pack maps findings, fixes and re-tests to CBN, NDPA and PCI DSS control areas. It's designed as input for your pentester, partner banks and auditors, not as a substitute for required tests. We're validating acceptance with design partners.</p></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">Which languages are supported?<span class="pm"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><p>The free checks work in any language. Secrets are found in any file, and dependencies are read for JavaScript, Python, PHP, Java, Kotlin, Scala, Go, .NET, Ruby, Rust, Dart/Flutter, Swift, Elixir, Haskell and R, plus Dockerfiles and GitHub Actions. The fintech code rules cover JavaScript, TypeScript, Python, Go, C#, PHP, Java and Kotlin.</p></div></div>
@@ -553,8 +520,7 @@
   <div class="container">
     <div class="ea">
       <div>
-        <span class="eyebrow reveal">Early access</span>
-        <h2 class="h2 words">Become a <span class="it accent">design partner.</span></h2>
+        <h2 class="h2">Become a design partner.</h2>
         <p class="lead reveal" style="margin-top:24px">We're onboarding a small group of fintechs, PSPs, MFBs and lenders in Nigeria. Get early pricing and help shape the fintech rule pack.</p>
       </div>
       <div class="ea-form reveal" id="ea-form" style="--d:120ms">
