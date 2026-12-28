@@ -194,6 +194,7 @@
 
     <div class="ea-form reveal" id="ea-form" style="--d:120ms">
       <form novalidate>
+          <label class="fax" aria-hidden="true">Leave this empty<input name="fax" tabindex="-1" autocomplete="off"></label>
         <span class="field"><span>I'm interested in</span></span>
         <div class="radio-row" role="radiogroup" aria-label="Interest">
           <label><input type="radio" name="topic" value="partner" checked><span>Design partnership</span></label>
@@ -215,6 +216,7 @@
           <label class="field"><span>Plan of interest</span><select name="plan" id="plan-select"><option value="">Not sure yet</option><option value="free">Fortis Free</option><option value="core">Fortis Core</option><option value="plus">Fortis Plus</option><option value="enterprise">Fortis Enterprise</option></select></label>
         </div>
         <label class="field"><span>Anything we should know? <span style="color:var(--muted);font-weight:500;display:inline">(optional)</span></span><textarea name="message" placeholder="Team size, languages, how often you release, your next audit date…"></textarea></label>
+        <p class="form-error" role="alert" hidden></p>
         <button class="btn btn-primary" type="submit">Send <svg><use href="#i-arrow"/></svg></button>
         <p class="fine">We'll only use your details to contact you about Fortis. See our <a href="privacy.html" style="color:var(--green);font-weight:700">privacy policy</a>.</p>
       </form>

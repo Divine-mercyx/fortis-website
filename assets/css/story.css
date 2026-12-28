@@ -239,3 +239,8 @@
 .pain h4, .gain h4, .tagk, .flow-arrow span, .reqlog .row:first-child, .reqlog .row:first-child span, .status-pill, .chip small, .addon .k, .myth .m, .myth .f, .footer h4 { text-transform: none; letter-spacing: 0; font-size: 14px; }
 .chip small { font-size: 13px; }
 .peek-url b { white-space: nowrap; } .peek-url { overflow-wrap: normal; word-break: normal; } @media (max-width: 480px) { .peek-url b { display: inline-block; margin-top: 4px; } }
+
+/* ---------- Forms ---------- */
+.fax { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-error { margin: 0 0 14px; padding: 13px 16px; border-radius: 10px; background: var(--red-tint); color: var(--red-ink); font-size: 15px; font-weight: 600; line-height: 1.45; }
+.form-error[hidden] { display: none; }

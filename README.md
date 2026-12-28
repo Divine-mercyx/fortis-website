@@ -16,6 +16,21 @@ Or open `index.html` directly in a browser.
 
 The site works on any static host. For Vercel, Netlify or Cloudflare Pages, import the repo with no build command and an output directory of `/`. For GitHub Pages, go to Settings → Pages and deploy from the `main` branch at the root.
 
+## Contact forms
+
+The forms post to `api/contact.mjs`, a Vercel function that emails each message through [Resend](https://resend.com).
+Set these in Vercel (Settings → Environment Variables), then redeploy:
+
+| Name | Value |
+|---|---|
+| `RESEND_API_KEY` | A sending key from Resend |
+| `CONTACT_TO` | The inbox that receives messages |
+| `CONTACT_FROM` | Optional sender, such as `Fortis <hello@your-domain>`. The domain must be verified in Resend. Without it, Resend only delivers to the address that owns the Resend account |
+
+Until they are set, the forms tell visitors the message wasn't sent. On other hosts, `/api/contact` needs its own backend.
+
+Run the tests with `node --test tests/*.test.mjs`.
+
 ## Pages
 
 | Page | What's on it |

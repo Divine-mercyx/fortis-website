@@ -204,10 +204,29 @@
       });
       if (!ok) { const bad = $('.field.err input', form); if (bad) bad.focus(); return; }
       const btn = $('button[type=submit]', form);
+      const label = btn.firstChild.textContent;
+      const problem = $('.form-error', form);
+      problem.hidden = true;
       btn.disabled = true;
       btn.firstChild.textContent = 'Sending… ';
-      // Placeholder: wire to your form backend (e.g. Formspree, a serverless function or a CRM).
-      setTimeout(() => formWrap.classList.add('sent'), 700);
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      })
+        .then((res) => {
+          if (!res.ok) throw Object.assign(new Error('not sent'), { status: res.status });
+          formWrap.classList.add('sent');
+        })
+        .catch((err) => {
+          problem.textContent = err.status === 429
+            ? "You've sent several messages already. Please wait ten minutes, then try again."
+            : err.status === 400
+              ? "Your message wasn't sent. Check your details, and keep the message under 4,000 characters."
+              : "Your message wasn't sent. What you typed is still here, so please try again in a few minutes.";
+          problem.hidden = false;
+        })
+        .finally(() => { btn.disabled = false; btn.firstChild.textContent = label; });
     });
     $$('input', form).forEach((i) => i.addEventListener('input', () => { const f = i.closest('.field'); if (f) f.classList.remove('err'); }));
   }

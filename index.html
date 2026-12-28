@@ -525,6 +525,7 @@
       </div>
       <div class="ea-form reveal" id="ea-form" style="--d:120ms">
         <form novalidate>
+          <label class="fax" aria-hidden="true">Leave this empty<input name="fax" tabindex="-1" autocomplete="off"></label>
           <div class="form-grid">
             <label class="field"><span>Full name</span><input name="name" autocomplete="name" placeholder="Your name" required><span class="msg">Please enter your name.</span></label>
             <label class="field"><span>Work email</span><input name="email" type="email" autocomplete="email" placeholder="you@company.com" required><span class="msg">Please enter a valid work email.</span></label>
@@ -533,10 +534,11 @@
             <label class="field"><span>Company</span><input name="company" autocomplete="organization" placeholder="Company name" required><span class="msg">Please enter your company.</span></label>
             <label class="field"><span>Role</span><select name="role"><option>CTO / engineering</option><option>Head of security</option><option>Compliance</option><option>Developer</option><option>Investor</option></select></label>
           </div>
+          <p class="form-error" role="alert" hidden></p>
           <button class="btn btn-primary" type="submit">Join early access <svg><use href="#i-arrow"/></svg></button>
           <p class="fine">We'll only use your details to contact you about Fortis.</p>
         </form>
-        <div class="ea-done" role="status"><div class="ok"><svg><use href="#i-check"/></svg></div><h3 class="h4">You're on the list.</h3><p class="small">We'll be in touch within 48 hours.</p></div>
+        <div class="ea-done" role="status"><div class="ok"><svg><use href="#i-check"/></svg></div><h3 class="h4">You're on the list.</h3><p class="small">We'll be in touch within two business days.</p></div>
       </div>
     </div>
   </div>
