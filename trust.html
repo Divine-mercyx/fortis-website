@@ -191,7 +191,7 @@
       <div class="flow-arrow"><span>Masked finding</span></div>
       <div class="flow-node"><svg class="ic"><use href="#i-lock"/></svg><h3>Encrypted in transit</h3><p>TLS 1.2+ to the Fortis API, authenticated with a project token you can rotate.</p><span class="tagk goes">Rule · file · line</span></div>
       <div class="flow-arrow"><span>Stored encrypted</span></div>
-      <div class="flow-node dark"><svg class="ic"><use href="#i-layers"/></svg><h3>Your Fortis workspace</h3><p>Findings, fixes and re-tests, encrypted at rest, in your region, visible only to your team.</p><span class="tagk" style="color:var(--mint)">Evidence lives here</span></div>
+      <div class="flow-node dark"><svg class="ic"><use href="#i-layers"/></svg><h3>Your Fortis workspace</h3><p>Findings, fixes and re-tests, encrypted at rest and visible only to your team.</p><span class="tagk" style="color:var(--mint)">Evidence lives here</span></div>
     </div>
     <div class="feature" style="margin-top:60px;align-items:start">
       <div>
@@ -229,8 +229,8 @@
       <div class="trust-item"><svg><use href="#i-lock"/></svg><h4>Your code stays with you</h4><p>Analysis runs on your laptop or in your CI. We receive one masked line per finding, never your files.</p></div>
       <div class="trust-item"><svg><use href="#i-eye"/></svg><h4>Production is never attacked</h4><p>Active checks run only on verified staging targets. Production is observed, never tested.</p></div>
       <div class="trust-item"><svg><use href="#i-key"/></svg><h4>Only targets you verify</h4><p>Prove ownership with a DNS record before any check, under a signed testing authorisation.</p></div>
-      <div class="trust-item"><svg><use href="#i-sign"/></svg><h4>Signed releases</h4><p>Signed packages with provenance, two-person release review and minimal dependencies.</p></div>
-      <div class="trust-item"><svg><use href="#i-pin"/></svg><h4>Data hosted in Africa</h4><p>Hosted in an Africa region by default, with Nigerian hosting for banks and larger MFBs.</p></div>
+      <div class="trust-item"><svg><use href="#i-sign"/></svg><h4>Signed releases</h4><p>Packages published with signed provenance, and minimal dependencies.</p></div>
+      <div class="trust-item"><svg><use href="#i-pin"/></svg><h4>Clear about where data lives</h4><p>Your workspace is hosted in the European Union (Germany). Nigerian hosting is planned.</p></div>
       <div class="trust-item"><svg><use href="#i-file"/></svg><h4>NDPA-compliant processing</h4><p>A data processing agreement for every customer under the Nigeria Data Protection Act 2023.</p></div>
     </div>
   </div>
@@ -279,9 +279,9 @@
     <div class="tiles reveal">
       <div><svg><use href="#i-terminal"/></svg><h3>Fortis on Fortis</h3><p>Every Fortis release must pass the same pre-push and staging checks we sell.</p></div>
       <div><svg><use href="#i-users"/></svg><h3>Independent pentest</h3><p>A third-party penetration test before general availability, then at least once a year.</p></div>
-      <div><svg><use href="#i-key"/></svg><h3>Least-privilege access</h3><p>SSO and hardware keys for staff, with access to customer data logged and reviewed.</p></div>
-      <div><svg><use href="#i-sign"/></svg><h3>Signed supply chain</h3><p>Signed npm packages with provenance, pinned dependencies and two-person release review.</p></div>
-      <div><svg><use href="#i-lock"/></svg><h3>Encryption everywhere</h3><p>TLS in transit and encryption at rest, with per-workspace keys on Enterprise.</p></div>
+      <div><svg><use href="#i-key"/></svg><h3>Least-privilege access</h3><p>Only the people who need customer data to run Fortis can reach it.</p></div>
+      <div><svg><use href="#i-sign"/></svg><h3>Signed supply chain</h3><p>npm packages published with signed provenance, and pinned dependencies.</p></div>
+      <div><svg><use href="#i-lock"/></svg><h3>Encryption everywhere</h3><p>TLS in transit and encryption at rest.</p></div>
       <div><svg><use href="#i-flag"/></svg><h3>Responsible disclosure</h3><p>Found something? We want to hear about it, with safe harbour for good-faith research.</p></div>
     </div>
     <div class="section-foot reveal" style="margin-top:26px"><span></span><a href="disclosure.html" class="link-arrow">Read our disclosure policy <svg><use href="#i-arrow"/></svg></a></div>
@@ -305,15 +305,14 @@
       <a href="contact.html?topic=security"><span>Pentest summary<small>Available after our first independent test</small></span><span class="status-pill">PLANNED</span></a>
     </div>
 
-    <h3 class="h4 reveal" style="margin:56px 0 18px">Planned sub-processors</h3>
+    <h3 class="h4 reveal" style="margin:56px 0 18px">Sub-processors</h3>
     <div class="subp-wrap reveal">
       <table class="subp">
         <thead><tr><th>Purpose</th><th>Category</th><th>Data</th><th>Location</th></tr></thead>
         <tbody>
-          <tr><td>Application hosting</td><td>Cloud infrastructure</td><td>Workspace data, findings</td><td>Africa region</td></tr>
-          <tr><td>Transactional email</td><td>Email delivery</td><td>Name, email address</td><td>To be confirmed</td></tr>
+          <tr><td>Application hosting</td><td>Cloud infrastructure</td><td>Workspace data, findings</td><td>European Union (Germany)</td></tr>
+          <tr><td>Transactional email</td><td>Email delivery</td><td>Name, email address, message</td><td>European Union (Ireland) and United States</td></tr>
           <tr><td>Payments</td><td>Nigerian payment processor</td><td>Billing contact, invoices</td><td>Nigeria</td></tr>
-          <tr><td>SMS one-time passcodes</td><td>Nigerian SMS provider</td><td>Phone number</td><td>Nigeria</td></tr>
         </tbody>
       </table>
     </div>
