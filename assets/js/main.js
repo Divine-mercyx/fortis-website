@@ -217,6 +217,9 @@
         .then((res) => {
           if (!res.ok) throw Object.assign(new Error('not sent'), { status: res.status });
           formWrap.classList.add('sent');
+          // The form was tall, so its replacement can end up above the visible part of the page.
+          formWrap.style.scrollMarginTop = '110px';
+          formWrap.scrollIntoView({ block: 'start' });
         })
         .catch((err) => {
           problem.textContent = err.status === 429
