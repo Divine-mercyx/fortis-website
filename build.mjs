@@ -10,8 +10,8 @@ import { join } from 'node:path';
 const root = new URL('.', import.meta.url).pathname;
 
 // Public address of the site. Canonical links, the sitemap, social previews and structured data use it.
-// Change it here (or set SITE_URL when building) if the site moves, e.g. to https://fortis.dev.
-const SITE = (process.env.SITE_URL || 'https://fortis-website-three.vercel.app').replace(/\/$/, '');
+// Change it here (or set SITE_URL when building) if the site moves.
+const SITE = (process.env.SITE_URL || 'https://www.fortiswatchdog.com').replace(/\/$/, '');
 // Google Search Console HTML-tag verification code (the content="…" value). Leave empty if you verify another way.
 const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION || '';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -22,11 +22,11 @@ const ORG = {
   name: 'Fortis',
   url: `${SITE}/`,
   logo: `${SITE}/brand/fortis-icon-512.png`,
-  email: 'hello@fortis.dev',
+  email: 'hello@fortiswatchdog.com',
   description: 'Continuous security testing for African fintech: checks on every push and deploy, and an evidence pack for auditors and partner banks.',
   address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
   areaServed: ['NG', 'KE', 'GH', 'ZA'],
-  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: 'hello@fortis.dev' }, { '@type': 'ContactPoint', contactType: 'security', email: 'security@fortis.dev' }],
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: 'hello@fortiswatchdog.com' }, { '@type': 'ContactPoint', contactType: 'security', email: 'security@fortiswatchdog.com' }],
 };
 const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Fortis', url: `${SITE}/`, publisher: { '@id': `${SITE}/#organization` }, inLanguage: 'en' };
 const APP = {

@@ -56,8 +56,8 @@ The meta header sets the page `title`, `description`, which top-nav item is high
 Open Graph and Twitter tags (with `assets/img/og-image.png` as the share image) and schema.org structured data
 (Organization, WebSite, plus SoftwareApplication with naira offers on the home page and breadcrumbs elsewhere).
 
-- **Site address:** `SITE` at the top of `build.mjs` (default `https://fortis-website-three.vercel.app`). If the site moves,
-  for example to `https://fortis.dev`, change it there or build with `SITE_URL=https://fortis.dev node build.mjs`.
+- **Site address:** `SITE` at the top of `build.mjs` (default `https://www.fortiswatchdog.com`). If the site moves,
+  change it there or build with `SITE_URL=https://example.com node build.mjs`.
 - **Google Search Console:** add the site as a URL-prefix property, choose the "HTML tag" method, put the code in
   `GOOGLE_SITE_VERIFICATION` in `build.mjs` (or the env var of that name), rebuild and deploy, then verify and submit
   `sitemap.xml`. A page that shouldn't be indexed gets `"noindex": true` in its meta header.
@@ -75,7 +75,7 @@ assets/img/           photos, avatars, favicon, earth/ globe textures
 - **Colours, fonts and spacing:** the `:root` tokens at the top of `styles.css`.
 - **Pricing:** the `.plan` cards in `src/pages/pricing.html` and `src/pages/index.html`. Annual figures live in `data-m` / `data-y`.
 - **Forms:** `main.js` shows a success state but doesn't send data yet. Connect it to Formspree, a serverless function or your CRM where the code says `Placeholder`.
-- **Email addresses:** `hello@`, `security@`, `press@` and `privacy@fortis.dev` are placeholders. Replace them with your real domain, including in `.well-known/security.txt`.
+- **Email addresses:** `hello@`, `security@`, `press@` and `privacy@fortiswatchdog.com` must be able to receive mail. They also appear in `.well-known/security.txt`.
 
 ## Notes
 
