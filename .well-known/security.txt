@@ -1,4 +1,4 @@
-Contact: mailto:security@fortis.dev
+Contact: mailto:security@fortiswatchdog.com
 Expires: 2027-11-01T00:00:00.000Z
 Preferred-Languages: en
-Policy: https://fortis.dev/disclosure.html
+Policy: https://www.fortiswatchdog.com/disclosure.html
