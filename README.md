@@ -31,6 +31,8 @@ Until they are set, the forms tell visitors the message wasn't sent. On hosts ot
 
 ## Cloudflare Workers
 
+The live site runs here, at `https://www.fortiswatchdog.com`. It is connected to `main` on GitHub.
+
 | Setting | Value |
 |---|---|
 | Project name | `fortis-website` (the same as in `wrangler.jsonc`) |
