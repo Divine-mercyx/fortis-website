@@ -27,7 +27,17 @@ Set these in Vercel (Settings → Environment Variables), then redeploy:
 | `CONTACT_TO` | The inbox that receives messages |
 | `CONTACT_FROM` | Optional sender, such as `Fortis <hello@your-domain>`. The domain must be verified in Resend. Without it, Resend only delivers to the address that owns the Resend account |
 
-Until they are set, the forms tell visitors the message wasn't sent. On other hosts, `/api/contact` needs its own backend.
+Until they are set, the forms tell visitors the message wasn't sent. On hosts other than Vercel and Cloudflare Pages, `/api/contact` needs its own backend.
+
+## Cloudflare Pages
+
+| Setting | Value |
+|---|---|
+| Framework preset | None |
+| Build command | `node build.mjs && node build-cloudflare.mjs` |
+| Build output directory | `dist` |
+
+Add `RESEND_API_KEY` (as a secret), `CONTACT_TO` and `CONTACT_FROM` under Settings → Variables and Secrets, for Production. The form runs from `functions/api/contact.js`, which shares its code with the Vercel one. Page addresses there have no `.html`; the old ones redirect.
 
 Run the tests with `node --test tests/*.test.mjs`.
 
