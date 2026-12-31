@@ -14,7 +14,7 @@ Or open `index.html` directly in a browser.
 
 ## Deploy
 
-The site works on any static host. For Vercel, Netlify or Cloudflare Pages, import the repo with no build command and an output directory of `/`. For GitHub Pages, go to Settings → Pages and deploy from the `main` branch at the root.
+The site works on any static host. For Vercel or Netlify, import the repo with no build command and an output directory of `/`. For GitHub Pages, go to Settings → Pages and deploy from the `main` branch at the root.
 
 ## Contact forms
 
@@ -27,7 +27,17 @@ Set these in Vercel (Settings → Environment Variables), then redeploy:
 | `CONTACT_TO` | The inbox that receives messages |
 | `CONTACT_FROM` | Optional sender, such as `Fortis <hello@your-domain>`. The domain must be verified in Resend. Without it, Resend only delivers to the address that owns the Resend account |
 
-Until they are set, the forms tell visitors the message wasn't sent. On other hosts, `/api/contact` needs its own backend.
+Until they are set, the forms tell visitors the message wasn't sent. On hosts other than Vercel and Cloudflare Workers, `/api/contact` needs its own backend.
+
+## Cloudflare Workers
+
+| Setting | Value |
+|---|---|
+| Project name | `fortis-website` (the same as in `wrangler.jsonc`) |
+| Build command | `node build.mjs && node build-cloudflare.mjs` |
+| Deploy command | `npx wrangler deploy` |
+
+Add `RESEND_API_KEY` (as a secret), `CONTACT_TO` and `CONTACT_FROM` under the Worker's Settings → Variables and Secrets. The form runs from `worker.mjs`, which shares its code with the Vercel one. Page addresses there have no `.html`; the old ones redirect.
 
 Run the tests with `node --test tests/*.test.mjs`.
 

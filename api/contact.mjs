@@ -1,7 +1,9 @@
 /*
  * POST /api/contact: emails a message from the site's forms through Resend.
  *
- * Settings, kept in Vercel and never in this repo:
+ * Vercel calls POST() below. On Cloudflare, worker.mjs uses the same handle().
+ *
+ * Settings, kept with the host and never in this repo:
  *   RESEND_API_KEY  key from resend.com
  *   CONTACT_TO      the inbox that receives messages
  *   CONTACT_FROM    optional sender; its domain must be verified in Resend
@@ -30,7 +32,10 @@ function tooMany(ip, now = Date.now()) {
   return false;
 }
 
-export async function POST(request) {
+export const POST = (request) => handle(request, process.env, request.headers.get('x-real-ip'));
+
+/** `ip` must come from a header the host sets itself, not one a visitor can choose. */
+export async function handle(request, settings, ip) {
   const origin = request.headers.get('origin');
   if (origin && hostOf(origin) !== (request.headers.get('x-forwarded-host') ?? request.headers.get('host'))) return reply(403, 'not_allowed');
   if (!(request.headers.get('content-type') ?? '').startsWith('application/json')) return reply(415, 'json_only');
@@ -52,12 +57,12 @@ export async function POST(request) {
   }
   if (REQUIRED.some((key) => data[key].length < 2) || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(data.email)) return reply(400, 'invalid');
 
-  const { RESEND_API_KEY, CONTACT_TO, CONTACT_FROM } = process.env;
+  const { RESEND_API_KEY, CONTACT_TO, CONTACT_FROM } = settings;
   if (!RESEND_API_KEY || !CONTACT_TO) {
     console.error('contact: RESEND_API_KEY or CONTACT_TO is not set');
     return reply(503, 'not_set_up');
   }
-  if (tooMany(request.headers.get('x-real-ip') ?? 'unknown')) return reply(429, 'too_many');
+  if (tooMany(ip ?? 'unknown')) return reply(429, 'too_many');
 
   const topic = TOPICS[data.topic] ?? 'Early access';
   const lines = [
