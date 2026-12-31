@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { POST } from '../api/contact.mjs';
-import { onRequestPost } from '../functions/api/contact.js';
+import worker from '../worker.mjs';
 
 const good = { name: 'Ada Test', email: 'ada@example.com', company: 'Example Ltd', role: 'Developer', topic: 'demo', message: 'Hello\nthere' };
 const realFetch = globalThis.fetch;
@@ -54,13 +54,13 @@ test('slows down one sender', async () => {
   for (let i = 0; i < 5; i++) assert.equal((await send(good, from)).status, 200);
   assert.equal((await send(good, from)).status, 429);
 });
-test('works on Cloudflare Pages, with its settings and visitor address', async () => {
+test('works on Cloudflare, with its settings and visitor address', async () => {
   delete process.env.RESEND_API_KEY; delete process.env.CONTACT_TO;
   const env = { RESEND_API_KEY: 'cf-key', CONTACT_TO: 'cf@example.com', CONTACT_FROM: 'Site <site@example.com>' };
-  const post = (fake) => onRequestPost({ env, request: new Request('https://site.example/api/contact', {
+  const post = (fake) => worker.fetch(new Request('https://site.example/api/contact', {
     method: 'POST', body: JSON.stringify(good),
     headers: { 'content-type': 'application/json', host: 'site.example', origin: 'https://site.example', 'cf-connecting-ip': '203.0.113.9', 'x-real-ip': fake },
-  }) });
+  }), env);
   // A made-up x-real-ip must not get a sender round the limit.
   for (let i = 0; i < 5; i++) assert.equal((await post(`fake${i}`)).status, 200);
   assert.equal((await post('fake9')).status, 429);

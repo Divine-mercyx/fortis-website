@@ -1,7 +1,7 @@
 /*
  * POST /api/contact: emails a message from the site's forms through Resend.
  *
- * Vercel calls POST() below. Cloudflare Pages calls functions/api/contact.js, which uses the same handle().
+ * Vercel calls POST() below. On Cloudflare, worker.mjs uses the same handle().
  *
  * Settings, kept with the host and never in this repo:
  *   RESEND_API_KEY  key from resend.com
