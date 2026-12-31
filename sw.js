@@ -8,15 +8,25 @@
  * It saves only those two pages. Every other request goes straight to the network, so it can
  * never serve an out-of-date copy of the site.
  */
-const CACHE = 'fortis-status-v1';
+const CACHE = 'fortis-status-v2';
 const PAGES = ['offline.html', 'unavailable.html'];
 const DOWN = new Set([502, 503, 504]);
+
+/**
+ * Some hosts answer /offline.html with a redirect to /offline. Browsers refuse a redirected response
+ * for a page load, so keep a plain copy of the page instead.
+ */
+async function save(cache, page) {
+  const response = await fetch(new Request(page, { cache: 'reload' }));
+  if (!response.ok) throw new Error(`${page}: ${response.status}`);
+  await cache.put(page, new Response(await response.blob(), { headers: { 'content-type': 'text/html; charset=utf-8' } }));
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(PAGES.map((page) => new Request(page, { cache: 'reload' }))))
+      .then((cache) => Promise.all(PAGES.map((page) => save(cache, page))))
       .then(() => self.skipWaiting()),
   );
 });
