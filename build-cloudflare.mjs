@@ -1,7 +1,7 @@
-// Prepares dist/ for Cloudflare Pages. Run after build.mjs.
+// Prepares dist/ for Cloudflare Workers. Run after build.mjs.
 // Usage: node build.mjs && node build-cloudflare.mjs
 //
-// Cloudflare Pages serves pricing.html at /pricing and redirects the .html address there, so links, canonical
+// Cloudflare serves pricing.html at /pricing and worker.mjs redirects the .html address there, so links, canonical
 // addresses and the sitemap drop .html here. Only the files visitors need are copied: no src/, tests/ or README.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -26,4 +26,4 @@ writeFileSync(join(dist, '_headers'), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 `);
-console.log(`wrote dist/ (${pages.length} pages) for Cloudflare Pages`);
+console.log(`wrote dist/ (${pages.length} pages) for Cloudflare`);

@@ -1,0 +1,16 @@
+// Cloudflare Workers: serves dist/ and runs worker.mjs for the contact form.
+{
+  "name": "fortis-website",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Everything else is served straight from dist/ without running any code.
+    "run_worker_first": ["/api/*", "/*.html"]
+  },
+  // Settings added in the dashboard stay when a new version deploys.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}
